@@ -1,0 +1,187 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<title>All The Cereal — The Aisle</title>
+<script src="./support.js"></script>
+</head>
+<body>
+<x-dc>
+<helmet>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Luckiest+Guy&amp;family=Lilita+One&amp;family=Rubik:wght@400;500;700;900&amp;family=Permanent+Marker&amp;display=swap" rel="stylesheet">
+<style>
+html{-webkit-text-size-adjust:100%;text-size-adjust:100%}
+body{margin:0}
+a{color:#1B2A8C}a:hover{color:#0B1250}
+.navpill{transition:filter .15s ease}
+.navpill:hover{filter:brightness(1.12)}
+.navpill:focus-visible{outline:4px solid #FFFFFF;outline-offset:2px}
+.shelfbox{transition:transform .18s ease}
+.shelfbox:hover{transform:translateY(-10px) rotate(-2deg)}
+.shelfbox:focus-visible{outline:4px solid #1B2A8C;outline-offset:4px}
+.aislescroll{scrollbar-width:thin}
+.pegboard{background-color:#F3E9D2;background-image:radial-gradient(#D8CBAE 2px, transparent 2.5px);background-size:22px 22px}
+.floor{background-color:#FFFFFF;background-image:conic-gradient(#111111 25%, #FFFFFF 0 50%, #111111 0 75%, #FFFFFF 0);background-size:104px 52px}
+.morehint{transform:rotate(-4deg);animation:nudge 1.4s ease-in-out infinite}
+.morehint:focus-visible{outline:3px solid #3B1F6E;outline-offset:2px}
+@keyframes nudge{0%,100%{transform:rotate(-4deg) translateX(0)}50%{transform:rotate(-4deg) translateX(7px)}}
+.aisleunit{zoom:.8}
+.signwrap{zoom:.85}
+@media (max-width:760px){.aisleunit{zoom:.6}.signwrap{zoom:.7}.morehint .big{font-size:15px !important}.morehint .small{font-size:11px !important}}
+@media (prefers-reduced-motion:reduce){.morehint{animation:none}.shelfbox{transition:none}}
+</style>
+</helmet>
+
+<div style="position: relative; display: flex; flex-direction: column; min-height: 100vh; background-color: {{bg}}; font-family: 'Rubik', system-ui, sans-serif; color: #111111; overflow: hidden">
+
+<!-- Aisle sign + menu -->
+<header class="signwrap" style="display: flex; flex-direction: column; align-items: center; padding: 0 16px 22px">
+<div aria-hidden="true" style="display: flex; gap: 260px">
+<div style="width: 4px; height: 34px; background-color: #3B1F6E"></div>
+<div style="width: 4px; height: 34px; background-color: #3B1F6E"></div>
+</div>
+<div style="background-color: #1B2A8C; border: 4px solid #111111; outline: 4px solid #FFD23F; outline-offset: -12px; box-shadow: 6px 6px 0 #111111; padding: 18px 46px 16px; text-align: center; transform: rotate(-1.5deg)">
+<div style="font-weight: 900; font-size: 13px; letter-spacing: 4px; color: #FFD23F">ALL THE CEREAL</div>
+<h1 style="margin: 2px 0 0; font-family: 'Luckiest Guy', sans-serif; font-weight: 400; font-size: 64px; line-height: 1; color: #FFFFFF; text-shadow: 4px 4px 0 #D41E25">AISLE 7</h1>
+<div style="font-weight: 900; font-size: 13px; letter-spacing: 3px; color: #FFFFFF">CEREAL · BREAKFAST · DESSERT</div>
+</div>
+<nav aria-label="Site menu" style="display: flex; flex-wrap: wrap; justify-content: center; gap: 10px; margin-top: 22px">
+<a href="Main.dc.html" class="navpill" style="display: flex; align-items: center; justify-content: center; min-width: 120px; height: 48px; padding: 0 14px; border-radius: 12px; background-color: #FF5FA2; border: 3px solid #111111; box-shadow: 3px 3px 0 #111111; text-decoration: none; color: #111111; font-family: 'Lilita One', sans-serif; font-size: 18px; letter-spacing: 1px">HOME</a>
+<a href="Main.dc.html" class="navpill" style="display: flex; align-items: center; justify-content: center; min-width: 120px; height: 48px; padding: 0 14px; border-radius: 12px; background-color: #FFD23F; border: 3px solid #111111; box-shadow: 3px 3px 0 #111111; text-decoration: none; color: #111111; font-family: 'Lilita One', sans-serif; font-size: 18px; letter-spacing: 1px">REVIEWS</a>
+<a href="Aisle.dc.html" aria-current="page" class="navpill" style="display: flex; align-items: center; justify-content: center; min-width: 120px; height: 48px; padding: 0 14px; border-radius: 12px; background-color: #FFFFFF; border: 3px solid #111111; box-shadow: inset 0 -5px 0 #D41E25, 3px 3px 0 #111111; text-decoration: none; color: #111111; font-family: 'Lilita One', sans-serif; font-size: 18px; letter-spacing: 1px">THE AISLE</a>
+<a href="#rankings" class="navpill" style="display: flex; align-items: center; justify-content: center; min-width: 120px; height: 48px; padding: 0 14px; border-radius: 12px; background-color: #1B2A8C; border: 3px solid #111111; box-shadow: 3px 3px 0 #111111; text-decoration: none; color: #FFFFFF; font-family: 'Lilita One', sans-serif; font-size: 18px; letter-spacing: 1px">RANKINGS</a>
+</nav>
+</header>
+
+<!-- The aisle: scrolls sideways -->
+<div class="aislescroll" ref="{{setScrollEl}}" onScroll="{{onAisleScroll}}" style="flex: 1; display: flex; overflow-x: auto; overflow-y: hidden">
+<div class="aisleunit" style="flex: none; display: flex; flex-direction: column; min-width: 100%">
+
+<div style="position: relative; z-index: 1; margin: 52px 190px 0 190px">
+<div aria-hidden="true" style="position: absolute; left: -30px; right: 0; top: -52px; height: 52px; background-color: #111111; clip-path: polygon(30px 100%, 0 0, calc(100% - 48px) 0, 100% 100%)"></div>
+<div aria-hidden="true" style="position: absolute; left: -26px; right: 3px; top: -49px; height: 49px; background-color: #3448B8; clip-path: polygon(28px 100%, 0 0, calc(100% - 44px) 0, 100% 100%)"></div>
+<div aria-hidden="true" style="position: absolute; left: -30px; top: 0; bottom: 0; width: 30px; transform-origin: 100% 0; transform: skewY(60.02deg); background-color: #121C63; border: 3px solid #111111; border-right: none; box-sizing: border-box; background-image: repeating-linear-gradient(180deg, transparent 0 60px, #0B1245 60px 64px)"></div>
+<section class="pegboard" aria-label="Every cereal we've reviewed" style="position: relative; overflow: hidden; display: flex; flex-direction: column; gap: 30px; padding: 34px 0 0; border-left: 18px solid #1B2A8C; border-right: 18px solid #1B2A8C; border-top: 12px solid #1B2A8C">
+<div aria-hidden="true" style="position: absolute; right: 0; top: 0; bottom: 0; width: 30px; transform-origin: 100% 0; transform: skewY(60.02deg); background-color: #2B3DA6; border-left: 3px solid #111111; background-image: repeating-linear-gradient(180deg, transparent 0 60px, #22328C 60px 64px)"></div>
+<sc-for list="{{shelves}}" as="shelf" hint-placeholder-count="3">
+<div style="position: relative; display: flex; align-items: flex-end; gap: 26px; padding: 22px 70px 5px 64px; width: max-content; min-width: 100%; box-sizing: border-box">
+<div aria-hidden="true" style="position: absolute; left: 0; right: 0; bottom: 34px; height: 52px; border-right: 2px solid #111111; transform-origin: 0 100%; transform: skewX(29.98deg); background-color: #CFC6B4; border-top: 2px solid #111111"></div>
+<div aria-hidden="true" style="position: absolute; left: 0; right: 0; bottom: 0; height: 34px; background-color: #F7F5EF; border-top: 3px solid #111111; border-bottom: 3px solid #111111; box-sizing: border-box"></div>
+<sc-for list="{{shelf.items}}" as="b" hint-placeholder-count="8">
+<sc-if value="{{b.filled}}" hint-placeholder-val="{{ true }}">
+<a href="Review.dc.html" class="shelfbox" aria-label="[CEREAL NAME] review" style="position: relative; z-index: 1; flex: none; width: 136px; display: flex; flex-direction: column; align-items: center; text-decoration: none; color: #111111">
+<div style="position: relative; width: 120px; height: 170px; margin-left: 10px">
+<div aria-hidden="true" style="position: absolute; left: 0; top: -14px; width: 120px; height: 14px; transform-origin: 0 100%; transform: skewX(29.74deg); background-color: {{b.top}}; border: 2px solid #111111; border-bottom: none; box-sizing: border-box"></div>
+<div aria-hidden="true" style="position: absolute; left: -8px; top: 0; width: 8px; height: 170px; transform-origin: 100% 0; transform: skewY(60.26deg); background-color: {{b.side}}; border: 2px solid #111111; border-right: none; box-sizing: border-box"></div>
+<div style="position: absolute; inset: 0; background-color: {{b.color}}; border: 2px solid #111111; box-sizing: border-box; display: flex; flex-direction: column; padding: 8px 8px 7px; gap: 6px">
+<div style="flex: 1; background-color: #F2EEE3; border: 2px dashed #8A8378; display: flex; flex-direction: column; align-items: center; justify-content: center; gap: 4px; color: #6B6458">
+<svg aria-hidden="true" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M4 8h3l2-3h6l2 3h3v11H4z"></path><circle cx="12" cy="13" r="3.5"></circle></svg>
+<span style="font-weight: 900; font-size: 9px; letter-spacing: 1px">[BOX PHOTO]</span>
+</div>
+<div style="background-color: #FFFFFF; border: 2px solid #111111; padding: 2px 4px; text-align: center; font-family: 'Lilita One', sans-serif; font-size: 13px; line-height: 1.1; white-space: nowrap; overflow: hidden">[CEREAL]</div>
+</div>
+</div>
+<div style="margin-top: 5px; height: 24px; display: flex; align-items: center; padding: 0 8px; background-color: #FFD23F; border: 2px solid #111111; font-family: 'Luckiest Guy', sans-serif; font-size: 15px; color: #D41E25; white-space: nowrap">[#]<span style="color: #111111; font-size: 11px; margin-left: 2px">/10</span></div>
+</a>
+</sc-if>
+<sc-if value="{{b.empty}}" hint-placeholder-val="{{ false }}">
+<div style="position: relative; z-index: 1; flex: none; width: 136px; display: flex; flex-direction: column; align-items: center">
+<div style="width: 120px; height: 170px; margin-left: 10px; border: 3px dashed #A79C86; box-sizing: border-box; display: flex; align-items: center; justify-content: center; font-family: 'Luckiest Guy', sans-serif; font-size: 56px; color: #C9BEA6">?</div>
+<div style="margin-top: 5px; height: 24px; display: flex; align-items: center; padding: 0 8px; background-color: #FFFFFF; border: 2px dashed #8A8378; font-weight: 900; font-size: 11px; letter-spacing: 1px; color: #6B6458; white-space: nowrap">NEXT UP</div>
+</div>
+</sc-if>
+</sc-for>
+</div>
+</sc-for>
+<div aria-hidden="true" style="height: 30px"></div>
+</section>
+</div>
+
+<div aria-hidden="true" style="position: relative; z-index: 0; flex: 1; min-height: 160px; margin-top: -52px; border-top: 3px solid #111111; overflow: hidden"><div class="floor" style="position: absolute; top: 0; bottom: 0; left: -600px; right: -60px; transform-origin: 0 0; transform: skewX(29.74deg)"></div></div>
+</div>
+</div>
+
+<sc-if value="{{showHint}}" hint-placeholder-val="{{ false }}">
+<button type="button" class="morehint" onClick="{{scrollMore}}" aria-label="It's a long aisle. Scroll right for more." style="position: fixed; right: 18px; bottom: 22px; z-index: 50; display: flex; align-items: center; gap: 8px; padding: 8px 12px; background-color: #FFFFFF; border: 3px solid #111111; border-radius: 12px; box-shadow: 4px 4px 0 #111111; cursor: pointer; font-family: 'Permanent Marker', cursive; color: #3B1F6E">
+<span style="display: flex; flex-direction: column; align-items: center; text-align: center">
+<span class="big" style="font-size: 20px; line-height: 1.05">It's a long aisle</span>
+<span class="small" style="font-size: 13px; line-height: 1.1">(more this way)</span>
+</span>
+<svg aria-hidden="true" width="40" height="24" viewBox="0 0 40 24" fill="none" stroke="currentColor" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"><path d="M2 13 C 9 7, 14 18, 22 12 L36 12"></path><path d="M29 5 L37 12 L29 19"></path></svg>
+</button>
+</sc-if>
+
+</div>
+</x-dc>
+<script type="text/x-dc" data-dc-script data-props='{"reviewed":{"editor":"int","default":22,"min":0,"max":120},"background":{"editor":"color","default":"#2EC4B6"},"$preview":{"width":1440,"height":1000}}'>
+class Component extends DCLogic {
+constructor(props) {
+super(props);
+this.state = { showHint: false };
+this._scrollEl = null;
+var self = this;
+this.setScrollEl = function (el) { self._scrollEl = el; };
+this.checkHint = this.checkHint.bind(this);
+this.scrollMore = this.scrollMore.bind(this);
+}
+componentDidMount() {
+if (typeof window === 'undefined') { return; }
+window.addEventListener('resize', this.checkHint);
+this._t0 = setTimeout(this.checkHint, 80);
+this._t1 = setTimeout(this.checkHint, 800);
+}
+componentDidUpdate() {
+this.checkHint();
+}
+componentWillUnmount() {
+if (typeof window !== 'undefined') { window.removeEventListener('resize', this.checkHint); }
+clearTimeout(this._t0);
+clearTimeout(this._t1);
+}
+checkHint() {
+var el = this._scrollEl;
+if (!el) { return; }
+var show = el.scrollLeft + el.clientWidth < el.scrollWidth - 30;
+if (show !== this.state.showHint) { this.setState({ showHint: show }); }
+}
+scrollMore(e) {
+if (e && e.preventDefault) { e.preventDefault(); }
+var el = this._scrollEl;
+if (el) { el.scrollBy({ left: Math.round(el.clientWidth * 0.8), behavior: 'smooth' }); }
+}
+shade(hex, amt) {
+var h = String(hex).replace('#', '');
+var n = parseInt(h, 16);
+var r = (n >> 16) & 255, g = (n >> 8) & 255, b = n & 255;
+function f(c) {
+var v = amt < 0 ? c * (1 + amt) : c + (255 - c) * amt;
+v = Math.max(0, Math.min(255, Math.round(v)));
+return (v < 16 ? '0' : '') + v.toString(16);
+}
+return '#' + f(r) + f(g) + f(b);
+}
+renderVals() {
+var count = Math.max(0, Math.min(120, this.props.reviewed ?? 22));
+var palette = ['#D41E25', '#1B2A8C', '#FFD23F', '#2EC4B6', '#FF8A1F', '#8E5CF7', '#FF5FA2', '#7BD84A'];
+var shelves = [{ items: [] }, { items: [] }, { items: [] }];
+var total = count + 3;
+for (var i = 0; i < total; i++) {
+var c = palette[(i * 3) % palette.length];
+shelves[i % 3].items.push(i < count
+? { filled: true, empty: false, color: c, side: this.shade(c, -0.35), top: this.shade(c, 0.25) }
+: { filled: false, empty: true });
+}
+return {
+bg: this.props.background ?? '#2EC4B6',
+shelves: shelves,
+setScrollEl: this.setScrollEl,
+onAisleScroll: this.checkHint,
+showHint: this.state.showHint,
+scrollMore: this.scrollMore
+};
+}
+}
+</script>
+</body>
+</html>

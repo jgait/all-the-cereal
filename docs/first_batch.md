@@ -2,7 +2,7 @@
 
 - Crunch Coeffcient (Mush (0) <--> super crunch (10))
     - 4
-- Sogginess coefficient (eat it in 5 seconds (0) <--> give it a good soak (10))
+- Sogginess coefficient (will never soggy (0) <--> insta-sog (10))
     - 3
 - Milk flavorance (just milk (0) <--> pure sugar (10))
     - 4
@@ -15,10 +15,59 @@
 - Crazy factor
     - 2
 - Flavor tags (Added during writing)
-    - Apple, Styrofoam, Cinnamon, Multi-color, O's, 
+    - Apple, Styrofoam, Cinnamon, Multi-color, O's, Classic
 - Colleen Moreability
     - 3
 - Jensen Moreability
     - 7
+- Guest Reviewer Moreability
+- Overall Moreability
+
+# Krave
+
+- Crunch Coeffcient (Mush (0) <--> super crunch (10))    
+  - Lower, 4
+- Sogginess coefficient (will never soggy (0) <--> insta-sog (10))
+    - Higher, 6
+- Milk flavorance (just milk (0) <--> pure sugar (10))
+    - Low, 2
+- Mouth pokeyness -> How much it pokes your mouth (slider from spherical <--> jagged)
+    - Higher, 5
+- Savory (1) <--> Sweet (10) slider
+    - Higher, 10
+- Optimal Consumption hour
+    - 2:00AM
+- Crazy factor
+    - Higher, 7
+- Vibe tags (Added during writing)
+    - Candy, Chocolate, Pillows, Filmy
+- Colleen Moreability
+    - 1
+- Jensen Moreability
+    - 1
+- Guest Reviewer Moreability
+- Overall Moreability
+
+# Frosted Flakes (25% Less Sugar)
+- Crunch Coeffcient (Mush (0) <--> super crunch (10))    
+  - Highest, 8
+- Sogginess coefficient (will never soggy (0) <--> insta-sog (10))
+    - Lowest, 3
+- Milk flavorance (just milk (0) <--> pure sugar (10))
+    - Highest, 5
+- Mouth pokeyness -> How much it pokes your mouth (slider from spherical <--> jagged)
+    - Highest, 8
+- Savory (1) <--> Sweet (10) slider
+    - Lowest, 4
+- Optimal Consumption hour
+    - 7:00AM
+- Crazy factor
+    - Lowest, 2
+- Vibe tags (Added during writing)
+    - Flake, Sweet corn, Tiger
+- Colleen Moreability
+    - 
+- Jensen Moreability
+    - 
 - Guest Reviewer Moreability
 - Overall Moreability

@@ -1,0 +1,95 @@
+---
+layout: layouts/base.njk
+---
+{%- set reviews = collections.reviews -%}
+{%- set latest = reviews | last -%}
+{%- set count = reviews.length -%}
+{%- set dots = ["#FFD23F", "#FF5FA2", "#2EC4B6", "#FF8A1F", "#8E5CF7", "#7BD84A"] -%}
+<div class="page">
+{% include "partials/doodles.njk" %}
+
+<main class="scene">
+<div class="scaler">
+<div class="box" data-box data-flipbox>
+{% set current = "home" %}{% include "partials/box-menu.njk" %}
+
+<section class="face face-front fixed" data-side="front" aria-label="Front of the box">
+<div class="band">PART OF A COMPLETE BREAKFAST (OR DESSERT)</div>
+
+<div class="front-hero">
+<div class="front-title">
+<div class="all-the">ALL THE</div>
+<h1>CEREAL</h1>
+</div>
+<div class="starburst">
+<svg aria-hidden="true" width="150" height="150" viewBox="0 0 150 150">
+{% include "partials/starburst.svg" %}
+</svg>
+<div class="starburst-text">TRYING<span class="every">EVERY!</span>BOX IN THE<br>STORE</div>
+</div>
+</div>
+
+<div class="bowl">
+{% include "partials/bowl.svg" %}
+</div>
+
+<div class="spacer"></div>
+
+{% if latest %}
+<section class="latest card" aria-label="Latest review">
+<div class="latest-text">
+<div class="kicker">NOW REVIEWING</div>
+<div class="latest-name">{{ latest.data.cereal }}</div>
+<a href="{{ latest.url }}" class="pill-link">Read the review</a>
+</div>
+<div class="score-seal" role="img" aria-label="Overall Moreability {{ latest.data.overall | score }} out of 10">
+<span class="num">{{ latest.data.overall | score }}</span>
+<span class="of">OUT OF 10</span>
+</div>
+</section>
+{% endif %}
+
+<div class="netwt">
+<span>NET WT. {{ count }} {{ "CEREAL" if count == 1 else "CEREALS" }} REVIEWED</span>
+<span>ALL-THE-CEREAL.JGAIT.IO</span>
+</div>
+</section>
+
+<section class="face face-front grows" data-side="back" aria-label="Back of the box: every review" hidden>
+<div class="band">THE BACK OF THE BOX</div>
+<div class="back-head"><h2>REVIEWS</h2></div>
+
+<div class="card review-card">
+{%- if count %}
+<ol class="review-list" reversed>
+{%- for review in reviews | reverse %}
+{%- set n = count - loop.index0 %}
+<li><a href="{{ review.url }}" class="reviewrow">
+<span class="dot" style="background-color: {{ dots[(n - 1) % 6] }}" aria-hidden="true">{{ n }}</span>
+<span class="what">
+<span class="name">{{ review.data.cereal }}</span>
+<span class="date">{{ review.data.tasted | tastingDate }}</span>
+</span>
+<span class="score"><span class="visually-hidden">Overall Moreability </span>{{ review.data.overall | score }}/10</span>
+</a></li>
+{%- endfor %}
+</ol>
+{%- else %}
+<p class="empty-note">No reviews yet. The spoons are being polished.</p>
+{%- endif %}
+</div>
+
+<div class="spacer"></div>
+<div class="netwt">
+<span>NET WT. {{ count }} {{ "CEREAL" if count == 1 else "CEREALS" }} REVIEWED</span>
+<span>ALL-THE-CEREAL.JGAIT.IO</span>
+</div>
+</section>
+
+</div>
+</div>
+</main>
+
+{% include "partials/morehint.njk" %}
+{% include "partials/badges.njk" %}
+</div>

@@ -1,0 +1,359 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<title>All The Cereal</title>
+<script src="./support.js"></script>
+</head>
+<body>
+<x-dc>
+<helmet>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Luckiest+Guy&amp;family=Lilita+One&amp;family=Rubik:wght@500;700;900&amp;family=Permanent+Marker&amp;display=swap" rel="stylesheet">
+<style>
+html{-webkit-text-size-adjust:100%;text-size-adjust:100%}
+body{margin:0}
+a{color:#1B2A8C}a:hover{color:#0B1250}
+.scene{min-height:1000px;box-sizing:border-box;padding:40px 0 60px;display:flex;align-items:center;justify-content:center}
+.box{position:relative;width:560px;min-height:780px;margin:84px 0 0 48px}
+.face{position:absolute;box-sizing:border-box;overflow:hidden}
+.navpill{transition:filter .15s ease}
+.navpill:hover{filter:brightness(1.12)}
+.navpill:focus-visible{outline:4px solid #FFFFFF;outline-offset:2px}
+.reviewrow:hover{background-color:#FFF4C2}
+.reviewrow:focus-visible{outline:4px solid #1B2A8C;outline-offset:-4px}
+.morehint{--tx:-50%;left:min(calc(50% + 394px), calc(100% - 46px));width:84px;transform:translateX(var(--tx)) rotate(5deg);animation:bob 1.4s ease-in-out infinite}
+.morehint:focus-visible{outline:3px solid #3B1F6E;outline-offset:2px}
+@media (min-width:900px){.morehint{width:130px}.morehint .big{font-size:22px !important}.morehint .small{font-size:14px !important}}
+@media (max-width:760px){.scaler{zoom:.55 !important}.morehint{left:calc(100% - (100% - 334px) / 4);width:52px}.morehint .big{font-size:13px !important}.morehint .small{font-size:9px !important}}
+@media (max-width:420px){.scaler{zoom:.45 !important}.morehint{left:calc(100% - (100% - 274px) / 4);width:52px}}
+@keyframes bob{0%,100%{transform:translateX(var(--tx)) rotate(5deg) translateY(0)}50%{transform:translateX(var(--tx)) rotate(5deg) translateY(7px)}}
+@media (prefers-reduced-motion:reduce){.box{transition:none !important}.morehint{animation:none}}
+@media (max-width:760px){.scene{min-height:0;padding:24px 0 32px}.scaler{zoom:.55}}
+@media (max-width:420px){.scene{min-height:0;padding:16px 0 24px}.scaler{zoom:.45}}
+</style>
+</helmet>
+
+<div style="position: relative; overflow: hidden; min-height: 1160px; background-color: {{bg}}; font-family: 'Rubik', system-ui, sans-serif; color: #111111">
+
+<svg aria-hidden="true" width="100%" height="100%" style="position: absolute; inset: 0; pointer-events: none" preserveAspectRatio="none">
+<g fill="none" stroke="#3B1F6E" stroke-width="7" stroke-linecap="round" stroke-linejoin="round">
+<path d="M80 140 q25 -30 50 0 t50 0 t50 0"></path>
+<path d="M1180 120 q25 -30 50 0 t50 0 t50 0"></path>
+<path d="M140 820 q25 -30 50 0 t50 0 t50 0"></path>
+<path d="M1150 900 q25 -30 50 0 t50 0 t50 0"></path>
+</g>
+<g fill="#FFD23F" stroke="#3B1F6E" stroke-width="5">
+<polygon points="260,330 310,420 210,420"></polygon>
+<polygon points="1240,520 1290,610 1190,610"></polygon>
+</g>
+<g fill="#FF5FA2" stroke="#3B1F6E" stroke-width="5">
+<circle cx="1320" cy="300" r="26"></circle>
+<circle cx="110" cy="560" r="20"></circle>
+<rect x="1060" y="760" width="44" height="44" transform="rotate(18 1082 782)"></rect>
+</g>
+<g fill="#3B1F6E">
+<circle cx="360" cy="200" r="6"></circle><circle cx="390" cy="230" r="6"></circle><circle cx="330" cy="240" r="6"></circle>
+<circle cx="1080" cy="300" r="6"></circle><circle cx="1110" cy="270" r="6"></circle><circle cx="1050" cy="260" r="6"></circle>
+<circle cx="300" cy="980" r="6"></circle><circle cx="330" cy="1010" r="6"></circle><circle cx="270" cy="1020" r="6"></circle>
+</g>
+<g fill="none" stroke="#FFFFFF" stroke-width="6" stroke-linecap="round">
+<path d="M170 700 l40 -40"></path><path d="M1300 760 l40 -40"></path><path d="M1000 120 l30 30"></path>
+</g>
+</svg>
+
+<div class="scene" style="position: relative">
+<div class="scaler">
+<div class="box" ref="{{setBoxEl}}" style="transform: {{boxTransform}}; transition: {{boxTransition}}">
+
+<!-- TOP FACE: site menu (oblique band) -->
+<nav class="face" aria-label="Site menu" style="left: 0; top: -84px; width: 560px; height: 84px; transform-origin: 0 100%; transform: skewX(29.74deg); background-color: {{top}}; border: 3px solid {{edge}}; border-bottom: none; display: flex; align-items: center; gap: 10px; padding: 0 16px">
+<a href="#home" class="navpill" onClick="{{goHome}}" style="flex: 1; display: flex; align-items: center; justify-content: center; height: 52px; border-radius: 12px; background-color: #FF5FA2; border: 3px solid #111111; box-shadow: 3px 3px 0 #111111; text-decoration: none; color: #111111; font-family: 'Lilita One', sans-serif; font-size: 19px; letter-spacing: 1px">HOME</a>
+<a href="#reviews" class="navpill" onClick="{{goReviews}}" style="flex: 1; display: flex; align-items: center; justify-content: center; height: 52px; border-radius: 12px; background-color: #FFD23F; border: 3px solid #111111; box-shadow: 3px 3px 0 #111111; text-decoration: none; color: #111111; font-family: 'Lilita One', sans-serif; font-size: 19px; letter-spacing: 1px">REVIEWS</a>
+<a href="Aisle.dc.html" class="navpill" style="flex: 1; display: flex; align-items: center; justify-content: center; height: 52px; border-radius: 12px; background-color: #FFFFFF; border: 3px solid #111111; box-shadow: 3px 3px 0 #111111; text-decoration: none; color: #111111; font-family: 'Lilita One', sans-serif; font-size: 19px; letter-spacing: 1px">THE AISLE</a>
+<a href="#rankings" class="navpill" style="flex: 1; display: flex; align-items: center; justify-content: center; height: 52px; border-radius: 12px; background-color: #1B2A8C; border: 3px solid #111111; box-shadow: 3px 3px 0 #111111; text-decoration: none; color: #FFFFFF; font-family: 'Lilita One', sans-serif; font-size: 19px; letter-spacing: 1px">RANKINGS</a>
+</nav>
+
+<!-- LEFT FACE (oblique band) -->
+<div class="face" aria-hidden="true" style="left: -48px; top: 0; bottom: 0; width: 48px; transform-origin: 100% 0; transform: skewY(60.26deg); background-color: {{side}}; border: 3px solid {{edge}}; border-right: none; display: flex; align-items: center; justify-content: center">
+<div style="writing-mode: vertical-rl; transform: rotate(180deg); font-family: 'Luckiest Guy', sans-serif; font-size: 30px; letter-spacing: 2px; color: {{accent}}; text-shadow: 2px 2px 0 #111111; white-space: nowrap">ALL THE CEREAL</div>
+</div>
+
+<!-- FRONT FACE (square to the page) -->
+<sc-if value="{{showFront}}" hint-placeholder-val="{{ true }}">
+<main class="face" style="left: 0; top: 0; width: 560px; height: 780px; background-color: {{box}}; border: 3px solid {{edge}}; display: flex; flex-direction: column">
+<div style="background-color: #1B2A8C; color: #FFFFFF; font-weight: 900; font-size: 12px; letter-spacing: 3px; text-align: center; padding: 7px 0">PART OF A COMPLETE BREAKFAST (OR DESSERT)</div>
+
+<div style="position: relative; padding: 26px 30px 0; height: 300px; box-sizing: border-box">
+<div style="transform: rotate(-5deg); transform-origin: left top; margin-top: 12px">
+<div style="font-family: 'Luckiest Guy', sans-serif; font-size: 40px; line-height: 1; color: #FFFFFF; text-shadow: 3px 3px 0 #111111">ALL THE</div>
+<h1 style="margin: 0; font-family: 'Luckiest Guy', sans-serif; font-weight: 400; font-size: 112px; line-height: .9; color: {{accent}}; text-shadow: 5px 5px 0 #1B2A8C, 10px 10px 0 #111111; letter-spacing: 1px">CEREAL</h1>
+</div>
+<div style="position: absolute; right: 18px; top: 20px; width: 150px; height: 150px; transform: rotate(12deg)">
+<svg aria-hidden="true" width="150" height="150" viewBox="0 0 150 150" style="position: absolute; inset: 0">
+<polygon points="75.0,5.0 87.0,22.4 105.4,11.9 108.7,32.8 129.7,31.4 123.7,51.6 143.2,59.4 129.0,75.0 143.2,90.6 123.7,98.4 129.7,118.6 108.7,117.2 105.4,138.1 87.0,127.6 75.0,145.0 63.0,127.6 44.6,138.1 41.3,117.2 20.3,118.6 26.3,98.4 6.8,90.6 21.0,75.0 6.8,59.4 26.3,51.6 20.3,31.4 41.3,32.8 44.6,11.9 63.0,22.4" fill="#FFFFFF" stroke="#111111" stroke-width="4" stroke-linejoin="round"></polygon>
+</svg>
+<div style="position: absolute; inset: 0; display: flex; flex-direction: column; align-items: center; justify-content: center; text-align: center; padding: 20px 24px 22px; box-sizing: border-box">
+
+<div style="font-family: 'Rubik', sans-serif; font-weight: 900; font-size: 13px; line-height: 1.2; color: #111111" data-om-label="Cereal in">TRYING</div><div style="font-family: 'Luckiest Guy', sans-serif; font-size: 30px; line-height: 1; color: #D41E25; text-align: center; margin-top: 4px; margin-bottom: -4px">EVERY!</div><div style="margin-top: 0px; font-family: 'Rubik', sans-serif; font-weight: 900; font-size: 13px; line-height: 1.2; color: #111111" data-om-label="Cereal in">BOX IN THE</div>
+<div style="font-family: 'Rubik', sans-serif; font-weight: 900; font-size: 13px; line-height: 1.2; color: #111111" data-om-label="the store">STORE</div>
+</div>
+</div>
+</div>
+
+<div style="display: flex; justify-content: center; margin-top: -110px; position: relative">
+<svg aria-hidden="true" width="400" height="330" viewBox="0 -130 400 330">
+<rect x="320" y="0" width="22" height="130" rx="11" transform="rotate(35 331 65)" fill="#C9CED6" stroke="#111111" stroke-width="4"></rect>
+<ellipse cx="200" cy="92" rx="150" ry="30" fill="#FFFFFF" stroke="#111111" stroke-width="4"></ellipse>
+<path d="M61 76.2 C73.6 45 91.1 18.9 108.3 -9.9 C122.9 -34.4 134.9 -65.1 156.1 -84.7 C171.2 -98.7 195.6 -104.9 213.1 -115 C243.2 -82.6 269.9 -45.4 290.2 -5.9 C296.3 5.9 298.5 19.1 304 31.1 C314.8 54.9 333.2 73 333.2 100.2 L 200 112 Z" fill="#E0A526" stroke="#111111" stroke-width="4" stroke-linejoin="round"></path>
+<g stroke="#111111" stroke-width="4">
+<g transform="translate(213 -118) rotate(35)"><ellipse rx="14" ry="8.2" fill="#8E5CF7"></ellipse><ellipse rx="5.0" ry="3.0" fill="#FFFFFF"></ellipse></g>
+<g transform="translate(194 -109) rotate(60)"><ellipse rx="16" ry="12.7" fill="#8E5CF7"></ellipse><ellipse rx="5.8" ry="4.6" fill="#FFFFFF"></ellipse></g>
+<g transform="translate(170 -94) rotate(78)"><ellipse rx="16" ry="9.5" fill="#FFD23F"></ellipse><ellipse rx="5.8" ry="3.4" fill="#FFFFFF"></ellipse></g>
+<g transform="translate(191 -88) rotate(-29)"><ellipse rx="17" ry="10.2" fill="#7BD84A"></ellipse><ellipse rx="6.1" ry="3.7" fill="#FFFFFF"></ellipse></g>
+<g transform="translate(220 -86) rotate(51)"><ellipse rx="15" ry="8.7" fill="#2EC4B6"></ellipse><ellipse rx="5.5" ry="3.1" fill="#FFFFFF"></ellipse></g>
+<g transform="translate(241 -83) rotate(23)"><ellipse rx="17" ry="9.2" fill="#8E5CF7"></ellipse><ellipse rx="6.0" ry="3.3" fill="#FFFFFF"></ellipse></g>
+<g transform="translate(150 -83) rotate(-28)"><ellipse rx="17" ry="13.3" fill="#7BD84A"></ellipse><ellipse rx="6.2" ry="4.8" fill="#FFFFFF"></ellipse></g>
+<g transform="translate(196 -68) rotate(-17)"><ellipse rx="14" ry="8.8" fill="#7BD84A"></ellipse><ellipse rx="5.1" ry="3.2" fill="#FFFFFF"></ellipse></g>
+<g transform="translate(175 -63) rotate(-60)"><ellipse rx="16" ry="14.2" fill="#FFD23F"></ellipse><ellipse rx="5.6" ry="5.1" fill="#FFFFFF"></ellipse></g>
+<g transform="translate(240 -61) rotate(-66)"><ellipse rx="17" ry="10.6" fill="#FFD23F"></ellipse><ellipse rx="6.0" ry="3.8" fill="#FFFFFF"></ellipse></g>
+<g transform="translate(135 -61) rotate(-30)"><ellipse rx="15" ry="10.5" fill="#FF8A1F"></ellipse><ellipse rx="5.3" ry="3.8" fill="#FFFFFF"></ellipse></g>
+<g transform="translate(215 -59) rotate(-77)"><ellipse rx="14" ry="7.3" fill="#FF8A1F"></ellipse><ellipse rx="5.1" ry="2.6" fill="#FFFFFF"></ellipse></g>
+<g transform="translate(154 -58) rotate(-47)"><ellipse rx="17" ry="12.9" fill="#FF5FA2"></ellipse><ellipse rx="6.1" ry="4.7" fill="#FFFFFF"></ellipse></g>
+<g transform="translate(261 -47) rotate(-34)"><ellipse rx="16" ry="14.3" fill="#7BD84A"></ellipse><ellipse rx="5.6" ry="5.1" fill="#FFFFFF"></ellipse></g>
+<g transform="translate(189 -41) rotate(-3)"><ellipse rx="15" ry="13.9" fill="#8E5CF7"></ellipse><ellipse rx="5.5" ry="5.0" fill="#FFFFFF"></ellipse></g>
+<g transform="translate(226 -39) rotate(73)"><ellipse rx="14" ry="8.7" fill="#FF5FA2"></ellipse><ellipse rx="5.0" ry="3.1" fill="#FFFFFF"></ellipse></g>
+<g transform="translate(156 -35) rotate(-5)"><ellipse rx="13" ry="13.1" fill="#FF8A1F"></ellipse><ellipse rx="4.7" ry="4.7" fill="#FFFFFF"></ellipse></g>
+<g transform="translate(207 -35) rotate(-66)"><ellipse rx="13" ry="7.8" fill="#8E5CF7"></ellipse><ellipse rx="4.6" ry="2.8" fill="#FFFFFF"></ellipse></g>
+<g transform="translate(125 -33) rotate(70)"><ellipse rx="14" ry="7.9" fill="#FF8A1F"></ellipse><ellipse rx="4.9" ry="2.8" fill="#FFFFFF"></ellipse></g>
+<g transform="translate(171 -31) rotate(-25)"><ellipse rx="13" ry="12.5" fill="#FF5FA2"></ellipse><ellipse rx="4.7" ry="4.5" fill="#FFFFFF"></ellipse></g>
+<g transform="translate(240 -25) rotate(-17)"><ellipse rx="14" ry="10.8" fill="#FF8A1F"></ellipse><ellipse rx="5.0" ry="3.9" fill="#FFFFFF"></ellipse></g>
+<g transform="translate(266 -24) rotate(-37)"><ellipse rx="15" ry="8.9" fill="#8E5CF7"></ellipse><ellipse rx="5.3" ry="3.2" fill="#FFFFFF"></ellipse></g>
+<g transform="translate(212 -18) rotate(-33)"><ellipse rx="13" ry="9.6" fill="#2EC4B6"></ellipse><ellipse rx="4.5" ry="3.4" fill="#FFFFFF"></ellipse></g>
+<g transform="translate(287 -15) rotate(64)"><ellipse rx="14" ry="8.3" fill="#FF5FA2"></ellipse><ellipse rx="5.0" ry="3.0" fill="#FFFFFF"></ellipse></g>
+<g transform="translate(163 -12) rotate(40)"><ellipse rx="17" ry="10.6" fill="#FFD23F"></ellipse><ellipse rx="6.1" ry="3.8" fill="#FFFFFF"></ellipse></g>
+<g transform="translate(113 -12) rotate(20)"><ellipse rx="14" ry="7.7" fill="#2EC4B6"></ellipse><ellipse rx="5.0" ry="2.8" fill="#FFFFFF"></ellipse></g>
+<g transform="translate(188 -12) rotate(77)"><ellipse rx="13" ry="7.9" fill="#8E5CF7"></ellipse><ellipse rx="4.7" ry="2.8" fill="#FFFFFF"></ellipse></g>
+<g transform="translate(143 -5) rotate(77)"><ellipse rx="14" ry="9.3" fill="#FF8A1F"></ellipse><ellipse rx="5.2" ry="3.3" fill="#FFFFFF"></ellipse></g>
+<g transform="translate(230 -5) rotate(68)"><ellipse rx="15" ry="11.3" fill="#2EC4B6"></ellipse><ellipse rx="5.6" ry="4.1" fill="#FFFFFF"></ellipse></g>
+<g transform="translate(267 -4) rotate(1)"><ellipse rx="16" ry="8.8" fill="#2EC4B6"></ellipse><ellipse rx="5.6" ry="3.2" fill="#FFFFFF"></ellipse></g>
+<g transform="translate(206 1) rotate(17)"><ellipse rx="13" ry="11.2" fill="#FF8A1F"></ellipse><ellipse rx="4.5" ry="4.0" fill="#FFFFFF"></ellipse></g>
+<g transform="translate(100 4) rotate(30)"><ellipse rx="16" ry="15.5" fill="#2EC4B6"></ellipse><ellipse rx="5.7" ry="5.6" fill="#FFFFFF"></ellipse></g>
+<g transform="translate(175 5) rotate(-51)"><ellipse rx="16" ry="14.2" fill="#8E5CF7"></ellipse><ellipse rx="5.6" ry="5.1" fill="#FFFFFF"></ellipse></g>
+<g transform="translate(129 6) rotate(-41)"><ellipse rx="13" ry="12.5" fill="#2EC4B6"></ellipse><ellipse rx="4.8" ry="4.5" fill="#FFFFFF"></ellipse></g>
+<g transform="translate(290 9) rotate(-41)"><ellipse rx="16" ry="12.2" fill="#7BD84A"></ellipse><ellipse rx="5.7" ry="4.4" fill="#FFFFFF"></ellipse></g>
+<g transform="translate(246 14) rotate(70)"><ellipse rx="13" ry="11.4" fill="#2EC4B6"></ellipse><ellipse rx="4.7" ry="4.1" fill="#FFFFFF"></ellipse></g>
+<g transform="translate(190 16) rotate(69)"><ellipse rx="13" ry="12.1" fill="#FF8A1F"></ellipse><ellipse rx="4.5" ry="4.3" fill="#FFFFFF"></ellipse></g>
+<g transform="translate(158 18) rotate(4)"><ellipse rx="14" ry="12.1" fill="#FFD23F"></ellipse><ellipse rx="5.2" ry="4.4" fill="#FFFFFF"></ellipse></g>
+<g transform="translate(85 24) rotate(59)"><ellipse rx="16" ry="9.2" fill="#2EC4B6"></ellipse><ellipse rx="5.9" ry="3.3" fill="#FFFFFF"></ellipse></g>
+<g transform="translate(121 25) rotate(-72)"><ellipse rx="18" ry="14.0" fill="#8E5CF7"></ellipse><ellipse rx="6.4" ry="5.1" fill="#FFFFFF"></ellipse></g>
+<g transform="translate(274 25) rotate(11)"><ellipse rx="16" ry="14.3" fill="#FF5FA2"></ellipse><ellipse rx="5.7" ry="5.2" fill="#FFFFFF"></ellipse></g>
+<g transform="translate(220 28) rotate(10)"><ellipse rx="15" ry="12.5" fill="#8E5CF7"></ellipse><ellipse rx="5.2" ry="4.5" fill="#FFFFFF"></ellipse></g>
+<g transform="translate(239 32) rotate(-31)"><ellipse rx="16" ry="15.3" fill="#FF8A1F"></ellipse><ellipse rx="5.6" ry="5.5" fill="#FFFFFF"></ellipse></g>
+<g transform="translate(102 32) rotate(-35)"><ellipse rx="13" ry="7.4" fill="#8E5CF7"></ellipse><ellipse rx="4.5" ry="2.7" fill="#FFFFFF"></ellipse></g>
+<g transform="translate(257 33) rotate(-45)"><ellipse rx="13" ry="13.1" fill="#FF5FA2"></ellipse><ellipse rx="4.8" ry="4.7" fill="#FFFFFF"></ellipse></g>
+<g transform="translate(306 34) rotate(-61)"><ellipse rx="14" ry="12.5" fill="#FF8A1F"></ellipse><ellipse rx="4.9" ry="4.5" fill="#FFFFFF"></ellipse></g>
+<g transform="translate(166 34) rotate(18)"><ellipse rx="13" ry="8.6" fill="#FF8A1F"></ellipse><ellipse rx="4.5" ry="3.1" fill="#FFFFFF"></ellipse></g>
+<g transform="translate(197 36) rotate(-12)"><ellipse rx="15" ry="9.1" fill="#2EC4B6"></ellipse><ellipse rx="5.3" ry="3.3" fill="#FFFFFF"></ellipse></g>
+<g transform="translate(146 41) rotate(-69)"><ellipse rx="16" ry="14.2" fill="#8E5CF7"></ellipse><ellipse rx="5.7" ry="5.1" fill="#FFFFFF"></ellipse></g>
+<g transform="translate(211 46) rotate(18)"><ellipse rx="13" ry="9.0" fill="#7BD84A"></ellipse><ellipse rx="4.6" ry="3.2" fill="#FFFFFF"></ellipse></g>
+<g transform="translate(281 50) rotate(-28)"><ellipse rx="17" ry="13.7" fill="#FF5FA2"></ellipse><ellipse rx="6.1" ry="4.9" fill="#FFFFFF"></ellipse></g>
+<g transform="translate(77 51) rotate(65)"><ellipse rx="17" ry="13.8" fill="#7BD84A"></ellipse><ellipse rx="6.3" ry="5.0" fill="#FFFFFF"></ellipse></g>
+<g transform="translate(187 51) rotate(-60)"><ellipse rx="13" ry="7.6" fill="#FF5FA2"></ellipse><ellipse rx="4.7" ry="2.7" fill="#FFFFFF"></ellipse></g>
+<g transform="translate(257 55) rotate(-6)"><ellipse rx="13" ry="9.9" fill="#7BD84A"></ellipse><ellipse rx="4.7" ry="3.6" fill="#FFFFFF"></ellipse></g>
+<g transform="translate(159 56) rotate(73)"><ellipse rx="15" ry="12.1" fill="#FF5FA2"></ellipse><ellipse rx="5.4" ry="4.3" fill="#FFFFFF"></ellipse></g>
+<g transform="translate(106 58) rotate(-44)"><ellipse rx="15" ry="10.3" fill="#8E5CF7"></ellipse><ellipse rx="5.6" ry="3.7" fill="#FFFFFF"></ellipse></g>
+<g transform="translate(132 62) rotate(-6)"><ellipse rx="13" ry="8.1" fill="#8E5CF7"></ellipse><ellipse rx="4.5" ry="2.9" fill="#FFFFFF"></ellipse></g>
+<g transform="translate(240 64) rotate(-18)"><ellipse rx="13" ry="7.3" fill="#7BD84A"></ellipse><ellipse rx="4.7" ry="2.6" fill="#FFFFFF"></ellipse></g>
+<g transform="translate(311 68) rotate(-50)"><ellipse rx="17" ry="14.3" fill="#FF8A1F"></ellipse><ellipse rx="6.1" ry="5.1" fill="#FFFFFF"></ellipse></g>
+<g transform="translate(218 71) rotate(21)"><ellipse rx="13" ry="9.8" fill="#2EC4B6"></ellipse><ellipse rx="4.7" ry="3.5" fill="#FFFFFF"></ellipse></g>
+<g transform="translate(88 72) rotate(-37)"><ellipse rx="14" ry="8.8" fill="#FF5FA2"></ellipse><ellipse rx="5.1" ry="3.2" fill="#FFFFFF"></ellipse></g>
+<g transform="translate(199 72) rotate(63)"><ellipse rx="17" ry="13.4" fill="#7BD84A"></ellipse><ellipse rx="6.1" ry="4.8" fill="#FFFFFF"></ellipse></g>
+<g transform="translate(118 73) rotate(-64)"><ellipse rx="13" ry="8.0" fill="#7BD84A"></ellipse><ellipse rx="4.8" ry="2.9" fill="#FFFFFF"></ellipse></g>
+<g transform="translate(147 74) rotate(-61)"><ellipse rx="13" ry="11.5" fill="#2EC4B6"></ellipse><ellipse rx="4.5" ry="4.1" fill="#FFFFFF"></ellipse></g>
+<g transform="translate(171 75) rotate(-73)"><ellipse rx="17" ry="13.4" fill="#FF5FA2"></ellipse><ellipse rx="6.1" ry="4.8" fill="#FFFFFF"></ellipse></g>
+<g transform="translate(266 75) rotate(-33)"><ellipse rx="16" ry="14.4" fill="#FFD23F"></ellipse><ellipse rx="5.8" ry="5.2" fill="#FFFFFF"></ellipse></g>
+<g transform="translate(285 79) rotate(29)"><ellipse rx="14" ry="13.9" fill="#FF8A1F"></ellipse><ellipse rx="5.1" ry="5.0" fill="#FFFFFF"></ellipse></g>
+<g transform="translate(228 86) rotate(15)"><ellipse rx="15" ry="8.0" fill="#7BD84A"></ellipse><ellipse rx="5.5" ry="2.9" fill="#FFFFFF"></ellipse></g>
+<g transform="translate(316 87) rotate(38)"><ellipse rx="13" ry="6.9" fill="#8E5CF7"></ellipse><ellipse rx="4.7" ry="2.5" fill="#FFFFFF"></ellipse></g>
+<g transform="translate(75 87) rotate(-17)"><ellipse rx="17" ry="15.1" fill="#7BD84A"></ellipse><ellipse rx="6.0" ry="5.4" fill="#FFFFFF"></ellipse></g>
+<g transform="translate(102 88) rotate(15)"><ellipse rx="17" ry="13.6" fill="#FF5FA2"></ellipse><ellipse rx="6.1" ry="4.9" fill="#FFFFFF"></ellipse></g>
+<g transform="translate(135 89) rotate(56)"><ellipse rx="13" ry="12.3" fill="#FF5FA2"></ellipse><ellipse rx="4.9" ry="4.4" fill="#FFFFFF"></ellipse></g>
+<g transform="translate(250 90) rotate(58)"><ellipse rx="17" ry="16.5" fill="#2EC4B6"></ellipse><ellipse rx="6.0" ry="5.9" fill="#FFFFFF"></ellipse></g>
+<g transform="translate(183 96) rotate(-64)"><ellipse rx="18" ry="9.7" fill="#2EC4B6"></ellipse><ellipse rx="6.5" ry="3.5" fill="#FFFFFF"></ellipse></g>
+<g transform="translate(208 98) rotate(18)"><ellipse rx="16" ry="14.9" fill="#FFD23F"></ellipse><ellipse rx="5.7" ry="5.4" fill="#FFFFFF"></ellipse></g>
+<g transform="translate(305 100) rotate(0)"><ellipse rx="13" ry="9.9" fill="#2EC4B6"></ellipse><ellipse rx="4.6" ry="3.6" fill="#FFFFFF"></ellipse></g>
+<g transform="translate(284 103) rotate(63)"><ellipse rx="13" ry="11.3" fill="#FF8A1F"></ellipse><ellipse rx="4.8" ry="4.1" fill="#FFFFFF"></ellipse></g>
+<g transform="translate(150 104) rotate(-8)"><ellipse rx="16" ry="13.4" fill="#FF5FA2"></ellipse><ellipse rx="5.7" ry="4.8" fill="#FFFFFF"></ellipse></g>
+</g>
+<path d="M50 96 Q60 190 200 190 Q340 190 350 96 Q300 124 200 124 Q100 124 50 96 Z" fill="#1B2A8C" stroke="#111111" stroke-width="4" stroke-linejoin="round"></path>
+<path d="M90 140 q20 14 40 0 t40 0 t40 0 t40 0 t40 0" fill="none" stroke="#FFD23F" stroke-width="6" stroke-linecap="round"></path>
+</svg>
+</div>
+
+<div style="flex: 1"></div>
+
+<section id="latest" style="margin: 0 30px 18px; background-color: #FFFFFF; border: 4px solid #111111; border-radius: 18px; box-shadow: 6px 6px 0 #111111; padding: 16px 18px; display: flex; align-items: center; gap: 16px">
+<div style="flex: 1; min-width: 0">
+<div style="font-weight: 900; font-size: 12px; letter-spacing: 3px; color: #B3121A">NOW REVIEWING</div>
+<div style="font-family: 'Lilita One', sans-serif; font-size: 32px; line-height: 1.05; color: #111111">[LATEST CEREAL]</div>
+<a href="Review.dc.html" style="display: inline-flex; align-items: center; min-height: 44px; margin-top: 6px; padding: 0 16px; border-radius: 999px; background-color: #FFD23F; border: 3px solid #111111; font-weight: 900; font-size: 15px; text-decoration: none; color: #111111">Read the review</a>
+</div>
+<div style="width: 96px; height: 96px; border-radius: 50%; background-color: #1B2A8C; border: 4px solid #111111; display: flex; flex-direction: column; align-items: center; justify-content: center; color: #FFFFFF; transform: rotate(-8deg)">
+<span style="font-family: 'Luckiest Guy', sans-serif; font-size: 28px; line-height: 1">[#]</span>
+<span style="font-weight: 900; font-size: 12px; letter-spacing: 1px">OUT OF 10</span>
+</div>
+</section>
+
+<div style="display: flex; justify-content: space-between; padding: 8px 30px 12px; color: #FFFFFF; font-weight: 900; font-size: 12px; letter-spacing: 2px">
+<span>NET WT. [N] CEREALS REVIEWED</span>
+<span>ALL-THE-CEREAL.JGAIT.IO</span>
+</div>
+</main>
+</sc-if>
+
+<!-- BACK FACE: review list (shown after the flip) -->
+<sc-if value="{{showBack}}" hint-placeholder-val="{{ false }}">
+<section class="face" id="reviews" aria-label="Reviews" style="position: relative; left: 0; top: 0; width: 560px; min-height: 780px; background-color: {{box}}; border: 3px solid {{edge}}; display: flex; flex-direction: column">
+<div style="background-color: #1B2A8C; color: #FFFFFF; font-weight: 900; font-size: 12px; letter-spacing: 3px; text-align: center; padding: 7px 0">THE BACK OF THE BOX</div>
+
+<div style="display: flex; align-items: center; justify-content: space-between; gap: 16px; padding: 22px 30px 14px">
+<h2 style="margin: 0; font-family: 'Luckiest Guy', sans-serif; font-weight: 400; font-size: 76px; line-height: .9; color: {{accent}}; text-shadow: 4px 4px 0 #1B2A8C, 8px 8px 0 #111111; transform: rotate(-4deg)">REVIEWS</h2>
+</div>
+
+<div style="margin: 0 30px 18px; background-color: #FFFFFF; border: 4px solid #111111; border-radius: 18px; box-shadow: 6px 6px 0 #111111; overflow: hidden">
+<sc-for list="{{reviews}}" as="r" hint-placeholder-count="6">
+<a href="Review.dc.html" class="reviewrow" style="display: flex; align-items: center; gap: 14px; min-height: 60px; padding: 0 16px; border-bottom: 2px dashed #C9CED6; text-decoration: none; color: #111111">
+<span style="flex: none; width: 34px; height: 34px; border-radius: 50%; background-color: {{r.dot}}; border: 3px solid #111111; display: flex; align-items: center; justify-content: center; font-family: 'Luckiest Guy', sans-serif; font-size: 16px; color: #111111">{{r.n}}</span>
+<span style="flex: 1; min-width: 0; display: flex; flex-direction: column">
+<span style="font-family: 'Lilita One', sans-serif; font-size: 22px; line-height: 1.1">[CEREAL NAME]</span>
+<span style="font-size: 12px; font-weight: 700; color: #555555">[DATE]</span>
+</span>
+<span style="flex: none; padding: 4px 10px; border-radius: 999px; background-color: #1B2A8C; color: #FFFFFF; font-family: 'Luckiest Guy', sans-serif; font-size: 17px">[#]/10</span>
+</a>
+</sc-for>
+</div>
+
+<div style="flex: 1"></div>
+
+
+<div style="display: flex; justify-content: space-between; padding: 8px 30px 12px; color: #FFFFFF; font-weight: 900; font-size: 12px; letter-spacing: 2px">
+<span>NET WT. [N] CEREALS REVIEWED</span>
+<span>ALL-THE-CEREAL.JGAIT.IO</span>
+</div>
+</section>
+</sc-if>
+
+</div>
+</div>
+</div>
+
+<sc-if value="{{showHint}}" hint-placeholder-val="{{ false }}">
+<button type="button" class="morehint" onClick="{{scrollMore}}" aria-label="It's a long box. Scroll down for more." style="position: fixed; bottom: 16px; z-index: 50; display: flex; flex-direction: column; align-items: center; gap: 3px; padding: 2px; box-sizing: border-box; background: none; border: none; cursor: pointer; font-family: 'Permanent Marker', cursive; text-align: center; color: #3B1F6E">
+<span class="big" style="font-size: 15px; line-height: 1.05">It's a long box</span>
+<span class="small" style="font-size: 10px; line-height: 1.1">(more this way)</span>
+<svg aria-hidden="true" width="22" height="34" viewBox="0 0 22 34" fill="none" stroke="currentColor" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"><path d="M12 2 C 7 9, 16 13, 11 20 L11 31"></path><path d="M5 25 L11 32 L17 25"></path></svg>
+</button>
+</sc-if>
+
+<footer style="position: relative; display: flex; flex-wrap: wrap; justify-content: center; gap: 16px; padding: 0 16px 48px">
+<div style="background-color: #C0C0C0; border: 3px outset #FFFFFF; padding: 8px 14px; font-family: Verdana, sans-serif; font-size: 13px; font-weight: 700; color: #111111">Best viewed with a spoon</div>
+<div style="background-color: #000000; border: 3px inset #808080; padding: 8px 14px; font-family: 'Courier New', monospace; font-size: 15px; font-weight: 700; color: #39FF14; letter-spacing: 2px">[HITS] BOWLS SERVED</div>
+<div style="background-color: #FFD23F; border: 3px dashed #111111; padding: 8px 14px; font-family: Verdana, sans-serif; font-size: 13px; font-weight: 700; color: #111111">Under construction forever</div>
+</footer>
+
+</div>
+</x-dc>
+<script type="text/x-dc" data-dc-script data-props='{"boxColor":{"editor":"color","default":"#D41E25"},"accent":{"editor":"color","default":"#FFD23F"},"background":{"editor":"color","default":"#2EC4B6"},"$preview":{"width":1440,"height":1160}}'>
+class Component extends DCLogic {
+shade(hex, amt) {
+var h = String(hex || '#D41E25').replace('#', '');
+if (h.length === 3) { h = h[0] + h[0] + h[1] + h[1] + h[2] + h[2]; }
+var n = parseInt(h, 16);
+var r = (n >> 16) & 255, g = (n >> 8) & 255, b = n & 255;
+function f(c) {
+var v = amt < 0 ? c * (1 + amt) : c + (255 - c) * amt;
+v = Math.max(0, Math.min(255, Math.round(v)));
+return (v < 16 ? '0' : '') + v.toString(16);
+}
+return '#' + f(r) + f(g) + f(b);
+}
+constructor(props) {
+super(props);
+this.state = { side: 'front', phase: 'idle' };
+this.goHome = this.flipTo.bind(this, 'front');
+this.goReviews = this.flipTo.bind(this, 'back');
+this.state.showHint = false;
+this._boxEl = null;
+var self = this;
+this.setBoxEl = function (el) { self._boxEl = el; };
+this.checkHint = this.checkHint.bind(this);
+this.scrollMore = this.scrollMore.bind(this);
+}
+componentDidMount() {
+if (typeof window === 'undefined') { return; }
+document.addEventListener('scroll', this.checkHint, true);
+window.addEventListener('resize', this.checkHint);
+this._t0 = setTimeout(this.checkHint, 60);
+}
+componentDidUpdate() {
+this.checkHint();
+}
+checkHint() {
+var el = this._boxEl;
+if (!el || typeof window === 'undefined') { return; }
+var show = el.getBoundingClientRect().bottom > window.innerHeight + 24;
+if (show !== this.state.showHint) { this.setState({ showHint: show }); }
+}
+scrollMore(e) {
+if (e && e.preventDefault) { e.preventDefault(); }
+window.scrollBy({ top: Math.round(window.innerHeight * 0.8), behavior: 'smooth' });
+}
+componentWillUnmount() {
+if (typeof window !== 'undefined') {
+document.removeEventListener('scroll', this.checkHint, true);
+window.removeEventListener('resize', this.checkHint);
+}
+clearTimeout(this._t0);
+clearTimeout(this._t1);
+clearTimeout(this._t2);
+}
+flipTo(next, e) {
+if (e && e.preventDefault) { e.preventDefault(); }
+if (this.state.phase !== 'idle' || this.state.side === next) { return; }
+var reduce = typeof window !== 'undefined' && window.matchMedia && window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+if (reduce) { this.setState({ side: next }); return; }
+var self = this;
+this.setState({ phase: 'squash' });
+this._t1 = setTimeout(function () {
+self.setState({ side: next, phase: 'spring' });
+self._t2 = setTimeout(function () { self.setState({ phase: 'idle' }); }, 460);
+}, 190);
+}
+renderVals() {
+var box = this.props.boxColor ?? '#D41E25';
+var phase = this.state.phase;
+var dots = ['#FFD23F', '#FF5FA2', '#2EC4B6', '#FF8A1F', '#8E5CF7', '#7BD84A'];
+return {
+showFront: this.state.side === 'front',
+showBack: this.state.side === 'back',
+goHome: this.goHome,
+goReviews: this.goReviews,
+setBoxEl: this.setBoxEl,
+showHint: this.state.showHint,
+scrollMore: this.scrollMore,
+reviews: Array.apply(null, Array(40)).map(function (_, i) { return { n: i + 1, dot: dots[i % dots.length] }; }),
+boxTransform: phase === 'squash' ? 'scaleX(0.03) scaleY(1.05)' : 'scaleX(1) scaleY(1)',
+boxTransition: phase === 'squash' ? 'transform 190ms cubic-bezier(.55,0,.95,.5)' : (phase === 'spring' ? 'transform 460ms cubic-bezier(.3,1.7,.45,1)' : 'none'),
+box: box,
+side: this.shade(box, -0.3),
+top: this.shade(box, 0.15),
+edge: this.shade(box, -0.6),
+accent: this.props.accent ?? '#FFD23F',
+bg: this.props.background ?? '#2EC4B6'
+};
+}
+}
+</script>
+</body>
+</html>

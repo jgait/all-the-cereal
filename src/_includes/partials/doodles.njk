@@ -1,0 +1,28 @@
+{#- Memphis doodles behind the box. `tall` adds a few further down for long pages. -#}
+<svg class="doodles" aria-hidden="true" width="100%" height="100%" preserveAspectRatio="none">
+<g fill="none" stroke="#3B1F6E" stroke-width="7" stroke-linecap="round" stroke-linejoin="round">
+<path d="M80 140 q25 -30 50 0 t50 0 t50 0"></path>
+<path d="M1180 120 q25 -30 50 0 t50 0 t50 0"></path>
+<path d="M140 820 q25 -30 50 0 t50 0 t50 0"></path>
+{% if tall %}<path d="M1150 1500 q25 -30 50 0 t50 0 t50 0"></path>{% else %}<path d="M1150 900 q25 -30 50 0 t50 0 t50 0"></path>{% endif %}
+</g>
+<g fill="#FFD23F" stroke="#3B1F6E" stroke-width="5">
+<polygon points="260,330 310,420 210,420"></polygon>
+{% if tall %}<polygon points="1240,620 1290,710 1190,710"></polygon>
+<polygon points="200,1650 250,1740 150,1740"></polygon>{% else %}<polygon points="1240,520 1290,610 1190,610"></polygon>{% endif %}
+</g>
+<g fill="#FF5FA2" stroke="#3B1F6E" stroke-width="5">
+<circle cx="1320" cy="300" r="26"></circle>
+{% if tall %}<circle cx="110" cy="1160" r="20"></circle>
+<rect x="1060" y="1060" width="44" height="44" transform="rotate(18 1082 1082)"></rect>{% else %}<circle cx="110" cy="560" r="20"></circle>
+<rect x="1060" y="760" width="44" height="44" transform="rotate(18 1082 782)"></rect>{% endif %}
+</g>
+<g fill="#3B1F6E">
+<circle cx="360" cy="200" r="6"></circle><circle cx="390" cy="230" r="6"></circle><circle cx="330" cy="240" r="6"></circle>
+<circle cx="1080" cy="300" r="6"></circle><circle cx="1110" cy="270" r="6"></circle><circle cx="1050" cy="260" r="6"></circle>
+{% if tall %}<circle cx="1180" cy="1900" r="6"></circle><circle cx="1210" cy="1930" r="6"></circle><circle cx="1150" cy="1940" r="6"></circle>{% else %}<circle cx="300" cy="980" r="6"></circle><circle cx="330" cy="1010" r="6"></circle><circle cx="270" cy="1020" r="6"></circle>{% endif %}
+</g>
+{% if not tall %}<g fill="none" stroke="#FFFFFF" stroke-width="6" stroke-linecap="round">
+<path d="M170 700 l40 -40"></path><path d="M1300 760 l40 -40"></path><path d="M1000 120 l30 30"></path>
+</g>{% endif %}
+</svg>

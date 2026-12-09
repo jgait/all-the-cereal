@@ -1,0 +1,34 @@
+---
+layout: layouts/base.njk
+title: Rankings
+permalink: /rankings/
+---
+<div class="page">
+{% include "partials/doodles.njk" %}
+
+<div class="scene">
+<div class="scaler">
+<div class="box" data-box>
+{% set current = "rankings" %}{% include "partials/box-menu.njk" %}
+
+<main class="face face-front grows">
+<div class="band">AN ALL THE CEREAL LEADERBOARD</div>
+<div class="back-head"><h1 class="rankings-title">RANKINGS</h1></div>
+
+<div class="coming-soon card">
+<p>Rankings coming soon</p>
+<p class="hand">(still chewing)</p>
+</div>
+
+<div class="spacer"></div>
+<div class="netwt">
+<span>NET WT. {{ collections.reviews.length }} {{ "CEREAL" if collections.reviews.length == 1 else "CEREALS" }} REVIEWED</span>
+<span>ALL-THE-CEREAL.JGAIT.IO</span>
+</div>
+</main>
+</div>
+</div>
+</div>
+
+{% include "partials/badges.njk" %}
+</div>

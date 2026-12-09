@@ -1,0 +1,78 @@
+---
+layout: layouts/base.njk
+title: The Aisle
+permalink: /aisle/
+---
+<div class="aisle-page">
+
+<header class="signwrap">
+<div class="sign-wires" aria-hidden="true"><div></div><div></div></div>
+<div class="sign">
+<div class="kicker">ALL THE CEREAL</div>
+<h1>AISLE 7</h1>
+<div class="sub">CEREAL · BREAKFAST · DESSERT</div>
+</div>
+<nav class="aisle-menu" aria-label="Site menu">
+<a href="/" class="navpill home">HOME</a>
+<a href="/#reviews" class="navpill reviews">REVIEWS</a>
+<a href="/aisle/" class="navpill aisle" aria-current="page">THE AISLE</a>
+<a href="/rankings/" class="navpill rankings">RANKINGS</a>
+</nav>
+</header>
+
+<div class="aislescroll" data-aisle>
+<div class="aisleunit">
+
+<div class="unit">
+<div class="unit-top-edge" aria-hidden="true"></div>
+<div class="unit-top" aria-hidden="true"></div>
+<div class="unit-endcap" aria-hidden="true"></div>
+<section class="pegboard" aria-label="Every cereal we've reviewed">
+<div class="unit-endwall" aria-hidden="true"></div>
+{%- asyncEach shelf in collections.reviews | shelves %}
+<div class="shelf">
+<div class="shelf-surface" aria-hidden="true"></div>
+<div class="shelf-lip" aria-hidden="true"></div>
+{%- asyncEach slot in shelf %}
+{%- if slot.empty %}
+<div class="slot nextup" aria-hidden="true">
+<div class="nextup-box">?</div>
+<div class="nextup-tag">NEXT UP</div>
+</div>
+{%- else %}
+{%- set review = slot.review %}
+<div class="slot">
+<a href="{{ review.url }}" class="shelfbox" style="--face: {{ slot.color }}; --side: {{ slot.side }}; --top: {{ slot.top }}">
+<div class="minibox">
+<div class="minibox-top" aria-hidden="true"></div>
+<div class="minibox-side" aria-hidden="true"></div>
+<div class="minibox-front">
+{% boxPhoto review.inputPath, review.data.cereal, "thumb" %}
+<div class="minibox-name">{{ review.data.cereal }}</div>
+</div>
+</div>
+<div class="price-tag"><span class="visually-hidden">Overall Moreability </span>{{ review.data.overall | score }}<small>/10</small></div>
+</a>
+</div>
+{%- endif %}
+{%- endeach %}
+</div>
+{%- endeach %}
+<div class="pegboard-foot" aria-hidden="true"></div>
+</section>
+</div>
+
+<div class="floor-wrap" aria-hidden="true"><div class="floor"></div></div>
+</div>
+</div>
+
+<button type="button" class="aislehint" data-aislehint hidden aria-label="It's a long aisle. Scroll right for more.">
+<span class="words">
+<span class="big">It's a long aisle</span>
+<span class="small">(more this way)</span>
+</span>
+<svg aria-hidden="true" width="40" height="24" viewBox="0 0 40 24" fill="none" stroke="currentColor" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"><path d="M2 13 C 9 7, 14 18, 22 12 L36 12"></path><path d="M29 5 L37 12 L29 19"></path></svg>
+</button>
+
+{% include "partials/badges.njk" %}
+</div>

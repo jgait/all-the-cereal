@@ -1,0 +1,21 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+{#- The palette is part of the joke: no dark mode, and ask Dark Reader to leave it alone. #}
+<meta name="color-scheme" content="light">
+<meta name="darkreader-lock">
+<title>{% if title %}{{ title }} · {% endif %}{{ site.title }}</title>
+<meta name="description" content="{{ description or 'A trip through every cereal in the cereal aisle, one box at a time.' }}">
+<link rel="icon" href="/favicon.svg" type="image/svg+xml">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Luckiest+Guy&family=Lilita+One&family=Rubik:wght@400;500;700;900&family=Permanent+Marker&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="/css/site.css">
+<script src="/js/site.js" defer></script>
+</head>
+<body>
+{{ content | safe }}
+</body>
+</html>

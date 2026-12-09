@@ -1,0 +1,8 @@
+{#- The site menu on the top face of the big box. Set `current` to mark a page. -#}
+<nav class="face face-top" aria-label="Site menu">
+<a href="/" class="navpill home" data-flip="front"{% if current == "home" %} aria-current="page"{% endif %}>HOME</a>
+<a href="/#reviews" class="navpill reviews" data-flip="back"{% if current == "reviews" %} aria-current="page"{% endif %}>REVIEWS</a>
+<a href="/aisle/" class="navpill aisle"{% if current == "aisle" %} aria-current="page"{% endif %}>THE AISLE</a>
+<a href="/rankings/" class="navpill rankings"{% if current == "rankings" %} aria-current="page"{% endif %}>RANKINGS</a>
+</nav>
+<div class="face face-side" aria-hidden="true"><div>ALL THE CEREAL</div></div>

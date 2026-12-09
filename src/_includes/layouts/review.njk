@@ -1,0 +1,98 @@
+---
+layout: layouts/base.njk
+---
+{%- set scores = ratings or {} -%}
+{%- set m = moreability or {} -%}
+<div class="page">
+{% set tall = true %}{% include "partials/doodles.njk" %}
+
+<div class="scene">
+<div class="scaler">
+<div class="box" data-box>
+{% set current = "" %}{% include "partials/box-menu.njk" %}
+
+<main class="face face-front grows">
+<div class="band">AN ALL THE CEREAL REVIEW</div>
+
+<header class="review-head">
+<figure class="polaroid">
+{% boxPhoto page.inputPath, cereal, "hero" %}
+<figcaption>the box itself</figcaption>
+</figure>
+<div class="kicker">NOW REVIEWING</div>
+<h1 style="font-size: {{ cereal | titleSize }}px">{{ cereal }}</h1>
+<div class="review-meta">{{ brand }} · Tasted {{ tasted | tastingDate }}</div>
+<div class="overall-badge">
+<span class="label">OVERALL MOREABILITY:</span>
+<span class="num">{{ overall | score }}/10</span>
+</div>
+</header>
+
+<section class="facts{% if not (flavorTags and flavorTags.length) %} alone{% endif %}" aria-labelledby="facts-title">
+<h2 id="facts-title">Ratings Facts</h2>
+<div class="serving">Serving size 1 bowl (with milk)</div>
+<div class="rule-thick"></div>
+<div class="colhead"><span>Amount per bowl</span><span>Score</span></div>
+<ul class="rows">
+{%- for r in ratingScales %}
+{%- set value = scores[r.key] %}
+<li class="fact">
+<div class="what"><div class="name">{{ r.name }}</div>{%- set ends = r.low + " ↔ " + r.high %}{% if ends != r.name %}<div class="sub">{{ ends }}</div>{% endif %}</div>
+<div class="track" aria-hidden="true">{% if value is number %}<div class="marker" style="left: {{ value * 10 }}%; --marker: {{ r.color }}"></div>{% endif %}</div>
+<div class="val">{{ value | score }}<small>/10</small></div>
+</li>
+{%- endfor %}
+<li class="fact">
+<div class="what"><div class="name">Optimal Consumption Hour</div><div class="sub">When to pour</div></div>
+<div class="free">{{ optimalConsumptionHour or "?" }}</div>
+</li>
+</ul>
+
+<div class="rule-mid"></div>
+<div class="colhead"><span>Moreability</span><span>Score</span></div>
+<ul class="rows">
+<li class="fact"><div class="what"><div class="name">Jensen</div></div><div class="val">{{ m.jensen | score }}<small>/10</small></div></li>
+<li class="fact"><div class="what"><div class="name">Colleen</div></div><div class="val">{{ m.colleen | score }}<small>/10</small></div></li>
+{%- if m.guests is number %}
+<li class="fact"><div class="what"><div class="name">Guest Reviewers</div></div><div class="val">{{ m.guests | score }}<small>/10</small></div></li>
+{%- endif %}
+<li class="fact total"><div class="what"><div class="name">Overall Moreability</div></div><div class="val">{{ overall | score }}<small>/10</small></div></li>
+</ul>
+
+<div class="rule-mid"></div>
+<div class="footnote">* Scores are based on a 2,000-spoon diet. Your bowl may vary.</div>
+</section>
+
+{%- if flavorTags and flavorTags.length %}
+<div class="ingredients"><strong>Ingredients:</strong> {{ flavorTags | join(", ") }}.</div>
+{%- endif %}
+
+<article class="review-text card">
+<h2>THE REVIEW</h2>
+{{ content | safe }}
+{%- if verdict %}
+<p class="verdict">The verdict: {{ verdict }}</p>
+{%- endif %}
+</article>
+
+<div class="spacer"></div>
+
+<div class="back-link">
+<a href="/aisle/">
+<svg aria-hidden="true" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"><path d="M15 5l-7 7 7 7"></path></svg>
+BACK TO THE AISLE
+</a>
+</div>
+
+<div class="netwt">
+<span>NET WT. 1 BOWL</span>
+<span>ALL-THE-CEREAL.JGAIT.IO</span>
+</div>
+</main>
+</div>
+</div>
+</div>
+
+{% include "partials/morehint.njk" %}
+{% include "partials/badges.njk" %}
+</div>
