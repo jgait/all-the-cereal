@@ -101,6 +101,23 @@ function setupAisleHint(scroller, hint) {
   update();
 }
 
+// ---------- Flipping between pages ----------
+// The CSS view transition flips the box on every navigation; keep it only when
+// crossing between the front (home) and the back (everything else with a box).
+
+function boxSide(url) {
+  const { pathname, hash } = new URL(url, location.href);
+  if (pathname.startsWith("/aisle")) return null; // no box on the aisle
+  return pathname === "/" && hash !== "#reviews" ? "front" : "back";
+}
+
+window.addEventListener("pageswap", (e) => {
+  if (!e.viewTransition) return;
+  const to = e.activation?.entry?.url;
+  const from = boxSide(location.href);
+  if (!to || !from || !boxSide(to) || from === boxSide(to)) e.viewTransition.skipTransition();
+});
+
 const box = document.querySelector("[data-box]");
 const flipBox = document.querySelector("[data-flipbox]");
 const morehint = document.querySelector("[data-morehint]");

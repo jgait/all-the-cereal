@@ -62,6 +62,20 @@ a:hover { color: #0B1250; }
 .box { position: relative; width: 560px; min-height: 780px; margin: 84px 0 0 48px; transform: scaleX(1) scaleY(1); }
 .box.is-squash { transform: scaleX(.03) scaleY(1.05); transition: transform 190ms cubic-bezier(.55, 0, .95, .5); }
 .box.is-spring { transition: transform 460ms cubic-bezier(.3, 1.7, .45, 1); }
+
+/* The same flip across pages. The home page is the front of the box and every
+   other box page is the back, so going between them squashes the old box and
+   springs the new one. site.js skips the transition for any other navigation. */
+@media (prefers-reduced-motion: no-preference) {
+  @view-transition { navigation: auto; }
+}
+.box { view-transition-name: cereal-box; }
+::view-transition-group(root), ::view-transition-old(root), ::view-transition-new(root) { animation: none; }
+::view-transition-group(cereal-box) { animation: none; }
+::view-transition-old(cereal-box) { animation: box-squash 190ms cubic-bezier(.55, 0, .95, .5) forwards; }
+::view-transition-new(cereal-box) { animation: box-spring 460ms cubic-bezier(.3, 1.7, .45, 1) 190ms both; }
+@keyframes box-squash { to { transform: scaleX(.03) scaleY(1.05); } }
+@keyframes box-spring { from { transform: scaleX(.03) scaleY(1.05); } }
 .face { position: absolute; box-sizing: border-box; overflow: hidden; }
 
 .face-top {
