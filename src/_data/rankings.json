@@ -1,42 +1,69 @@
 {
   "ratings": {
     "crunchCoefficient": [
-      ["apple-jacks","krave"],
+      ["krave"],
+      ["pops"],
+      ["honey-smacks"],
+      ["froot-loops"],
+      ["apple-jacks"],
       ["frosted-flakes-25-less-sugar"]
     ],
     "sogginessCoefficient": [
-      ["apple-jacks","frosted-flakes-25-less-sugar"],
+      ["apple-jacks"],
+      ["froot-loops"],
+      ["honey-smacks"],
+      ["frosted-flakes-25-less-sugar"],
+      ["pops"],
       ["krave"]
     ],
     "milkFlavorance": [
       ["krave"],
+      ["froot-loops"],
+      ["pops"],
       ["apple-jacks"],
-      ["frosted-flakes-25-less-sugar"]
+      ["frosted-flakes-25-less-sugar"],
+      ["honey-smacks"]
     ],
     "mouthPokeyness": [
+      ["pops"],
+      ["honey-smacks"],
+      ["froot-loops"],
       ["apple-jacks"],
       ["krave"],
       ["frosted-flakes-25-less-sugar"]
     ],
     "savorySweet": [
-      ["frosted-flakes-25-less-sugar"],
+      ["pops"],
       ["apple-jacks"],
-      ["krave"]
+      ["frosted-flakes-25-less-sugar"],
+      ["krave"],
+      ["froot-loops"],
+      ["honey-smacks"]
     ],
     "crazyFactor": [
-      ["apple-jacks","frosted-flakes-25-less-sugar"],
+      ["pops"],
+      ["frosted-flakes-25-less-sugar"],
+      ["froot-loops"],
+      ["apple-jacks"],
+      ["honey-smacks"],
       ["krave"]
     ]
   },
   "moreability": {
     "jensen": [
       ["krave"],
+      ["froot-loops"],
+      ["honey-smacks"],
       ["frosted-flakes-25-less-sugar"],
+      ["pops"],
       ["apple-jacks"]
     ],
     "colleen": [
+      ["froot-loops"],
+      ["honey-smacks"],
       ["krave"],
       ["apple-jacks"],
+      ["pops"],
       ["frosted-flakes-25-less-sugar"]
     ]
   }
