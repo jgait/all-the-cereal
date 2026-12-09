@@ -1,0 +1,43 @@
+{
+  "ratings": {
+    "crunchCoefficient": [
+      ["apple-jacks","krave"],
+      ["frosted-flakes-25-less-sugar"]
+    ],
+    "sogginessCoefficient": [
+      ["apple-jacks","frosted-flakes-25-less-sugar"],
+      ["krave"]
+    ],
+    "milkFlavorance": [
+      ["krave"],
+      ["apple-jacks"],
+      ["frosted-flakes-25-less-sugar"]
+    ],
+    "mouthPokeyness": [
+      ["apple-jacks"],
+      ["krave"],
+      ["frosted-flakes-25-less-sugar"]
+    ],
+    "savorySweet": [
+      ["frosted-flakes-25-less-sugar"],
+      ["apple-jacks"],
+      ["krave"]
+    ],
+    "crazyFactor": [
+      ["apple-jacks","frosted-flakes-25-less-sugar"],
+      ["krave"]
+    ]
+  },
+  "moreability": {
+    "jensen": [
+      ["krave"],
+      ["frosted-flakes-25-less-sugar"],
+      ["apple-jacks"]
+    ],
+    "colleen": [
+      ["krave"],
+      ["apple-jacks"],
+      ["frosted-flakes-25-less-sugar"]
+    ]
+  }
+}
