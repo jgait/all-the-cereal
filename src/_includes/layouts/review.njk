@@ -1,8 +1,8 @@
 ---
 layout: layouts/base.njk
 ---
-{%- set scores = ratings or {} -%}
-{%- set m = moreability or {} -%}
+{%- set s = page.fileSlug | scores(collections.reviews, rankings) -%}
+{%- set overall = s.overall -%}
 <div class="page">
 {% set tall = true %}{% include "partials/doodles.njk" %}
 
@@ -35,7 +35,7 @@ layout: layouts/base.njk
 <div class="colhead"><span>Amount per bowl</span><span>Score</span></div>
 <ul class="rows">
 {%- for r in ratingScales %}
-{%- set value = scores[r.key] %}
+{%- set value = s.ratings[r.key] %}
 <li class="fact">
 <div class="what"><div class="name">{{ r.name }}</div>{%- set ends = r.low + " ↔ " + r.high %}{% if ends != r.name %}<div class="sub">{{ ends }}</div>{% endif %}</div>
 <div class="track" aria-hidden="true">{% if value is number %}<div class="marker" style="left: {{ value * 10 }}%; --marker: {{ r.color }}"></div>{% endif %}</div>
@@ -51,16 +51,17 @@ layout: layouts/base.njk
 <div class="rule-mid"></div>
 <div class="colhead"><span>Moreability</span><span>Score</span></div>
 <ul class="rows">
-<li class="fact"><div class="what"><div class="name">Jensen</div></div><div class="val">{{ m.jensen | score }}<small>/10</small></div></li>
-<li class="fact"><div class="what"><div class="name">Colleen</div></div><div class="val">{{ m.colleen | score }}<small>/10</small></div></li>
-{%- if m.guests is number %}
-<li class="fact"><div class="what"><div class="name">Guest Reviewers</div></div><div class="val">{{ m.guests | score }}<small>/10</small></div></li>
+<li class="fact"><div class="what"><div class="name">Jensen</div></div><div class="val">{{ s.jensen | score }}<small>/10</small></div></li>
+<li class="fact"><div class="what"><div class="name">Colleen</div></div><div class="val">{{ s.colleen | score }}<small>/10</small></div></li>
+{%- if guestMoreability is number %}
+<li class="fact"><div class="what"><div class="name">Guest Reviewers</div></div><div class="val">{{ guestMoreability | score }}<small>/10</small></div></li>
 {%- endif %}
 <li class="fact total"><div class="what"><div class="name">Overall Moreability</div></div><div class="val">{{ overall | score }}<small>/10</small></div></li>
 </ul>
 
 <div class="rule-mid"></div>
 <div class="footnote">* Scores are based on a 2,000-spoon diet. Your bowl may vary.</div>
+<div class="footnote">* Scores are relative to every cereal in the aisle and shift as it grows.</div>
 </section>
 
 {%- if flavorTags and flavorTags.length %}

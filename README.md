@@ -5,7 +5,7 @@ Lives at **https://all-the-cereal.jgait.io**. Built with [Eleventy](https://www.
 
 - `GLOSSARY.md`: what the words mean (Review, Moreability, Rating, …). Start here.
 - `design_style/`: the design handoff (`DESIGN.md` plus the design files and reference screenshots).
-- `docs/`: early notes, including the first tasting batch.
+- `docs/`: early notes (including the first tasting batch) and decision records in `docs/adr/`.
 
 ## Running it
 
@@ -17,53 +17,62 @@ pnpm start   # dev server at http://localhost:8080, drafts included
 pnpm build   # production build into _site/, drafts left out
 ```
 
-## Adding a review
+## The Tasting Table: adding, ranking and publishing reviews
 
-Each review is a folder under `src/reviews/`, named after the cereal:
+```sh
+pnpm rank    # opens the tool at http://localhost:4321 (preview of the site at :8090)
+```
+
+This is where reviews are made. From its home screen:
+
+- **+ New cereal**: name, brand, Tasting Date, Optimal Consumption Hour, Flavor Tags,
+  Guest Moreability, box photo, review text and verdict. Saving creates
+  `src/reviews/<cereal-slug>/` and goes straight into ranking. New cereals start as drafts.
+- **Rank / Re-rank**: places a cereal in the 8 Rankings (the six Ratings, then Jensen's
+  and Colleen's Moreability) with one Comparison at a time against the middle of the list.
+  Keys: **↑** more, **↓** less, **Enter** same, **Backspace** undo, **Esc** back to the table.
+  Each finished Ranking is saved immediately.
+- **Edit**: change any of the non-score fields, and switch on **Ready to publish** once the
+  write-up is done.
+- **Publish**: shows what changed, then commits `src/reviews/` and the Rankings and pushes
+  `main`, which deploys the site. It only works when the repo is on `main`.
+
+### How scores work
+
+Scores aren't typed in; they come from each cereal's place in a Ranking
+(`src/_data/rankings.json`, edited only by the tool). The lowest place gets 0, the highest 10,
+and the rest are evenly spaced; cereals judged the same share a place; a lone cereal gets 5.
+Overall Moreability is the average of Jensen's and Colleen's. Guest Moreability is the one
+hand-entered score and doesn't count toward it. The live site counts published cereals only,
+so drafts never move the public numbers. See `docs/adr/0001-scores-come-from-rankings.md`.
+
+### What's on disk
 
 ```
 src/reviews/apple-jacks/index.md   → /reviews/apple-jacks/
-src/reviews/apple-jacks/box.jpg    → the box photo (optional; .jpg, .jpeg, .png or .webp)
+src/reviews/apple-jacks/box.jpg    → the box photo (resized at build time)
 ```
-
-`index.md` looks like this:
 
 ```markdown
 ---
-cereal: Apple Jacks
-brand: Kellogg's
-tasted: 2026-11-10            # the Tasting Date; reviews are ordered by it
-ratings:                      # all 0–10, at most one decimal
-  crunchCoefficient: 4        # Mush ↔ Super crunch
-  sogginessCoefficient: 3     # Will never soggy ↔ Insta-sog
-  milkFlavorance: 4           # Just milk ↔ Pure sugar
-  mouthPokeyness: 2           # Spherical ↔ Jagged
-  savorySweet: 6              # Savory ↔ Sweet
-  crazyFactor: 2              # Most basic ↔ Absolutely bananas
-optimalConsumptionHour: "10:45am (A Weekend Cereal)"   # free text, anything goes
-flavorTags: [Apple, Styrofoam, Cinnamon]
-moreability:
-  jensen: 7
-  colleen: 3
-  guests: 8                   # optional: one score for all Guest Reviewers together
-verdict: "a weekend classic." # optional: shown in bold as "The verdict: …"
+cereal: "Apple Jacks"
+brand: "Kellogg's"
+tasted: 2026-11-10
+draft: true                       # until it's ready to publish
+optimalConsumptionHour: "10:45am (A Weekend Cereal)"
+flavorTags: ["Apple", "Styrofoam", "Cinnamon"]
+guestMoreability: 8               # optional
+verdict: "a weekend classic."     # optional
 ---
 
-The review text, in Markdown, as long as you like.
+The review text, in Markdown.
 ```
 
-Overall Moreability is worked out for you: the average of Jensen's and Colleen's scores.
-Guest Moreability is shown but doesn't count toward it.
+The build fails, saying what's missing, if a published review is incomplete or isn't in
+every Ranking. Drafts show up in `pnpm start` and the tool, but are never published.
 
-The build fails, with a message saying what's missing, if a review is incomplete.
-To work on a review before it's ready, add `draft: true`. Drafts show up in `pnpm start`
-but are never published.
-
-Box photos are resized automatically at build time. Shoot them portrait, roughly 3:4.
-Until a photo exists, the page shows a dashed "[BOX PHOTO]" placeholder.
-
-The fake reviews in `src/reviews/samples/` are drafts for trying out the layout.
-Delete that folder whenever.
+Page-to-page flip animations don't play under `pnpm start` (its live-reload script stops
+them). To see them, run `pnpm build && python3 -m http.server 8097 --directory _site`.
 
 ## Deploying
 

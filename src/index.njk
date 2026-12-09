@@ -42,8 +42,8 @@ layout: layouts/base.njk
 <div class="latest-name">{{ latest.data.cereal }}</div>
 <a href="{{ latest.url }}" class="pill-link">Read the review</a>
 </div>
-<div class="score-seal" role="img" aria-label="Overall Moreability {{ latest.data.overall | score }} out of 10">
-<span class="num">{{ latest.data.overall | score }}</span>
+<div class="score-seal" role="img" aria-label="Overall Moreability {{ (latest.fileSlug | scores(collections.reviews, rankings)).overall | score }} out of 10">
+<span class="num">{{ (latest.fileSlug | scores(collections.reviews, rankings)).overall | score }}</span>
 <span class="of">OUT OF 10</span>
 </div>
 </section>
@@ -70,7 +70,7 @@ layout: layouts/base.njk
 <span class="name">{{ review.data.cereal }}</span>
 <span class="date">{{ review.data.tasted | tastingDate }}</span>
 </span>
-<span class="score"><span class="visually-hidden">Overall Moreability </span>{{ review.data.overall | score }}/10</span>
+<span class="score"><span class="visually-hidden">Overall Moreability </span>{{ (review.fileSlug | scores(collections.reviews, rankings)).overall | score }}/10</span>
 </a></li>
 {%- endfor %}
 </ol>

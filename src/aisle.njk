@@ -51,7 +51,7 @@ permalink: /aisle/
 <div class="minibox-name">{{ review.data.cereal }}</div>
 </div>
 </div>
-<div class="price-tag"><span class="visually-hidden">Overall Moreability </span>{{ review.data.overall | score }}<small>/10</small></div>
+<div class="price-tag"><span class="visually-hidden">Overall Moreability </span>{{ (review.fileSlug | scores(collections.reviews, rankings)).overall | score }}<small>/10</small></div>
 </a>
 </div>
 {%- endif %}

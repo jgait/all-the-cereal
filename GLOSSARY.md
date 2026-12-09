@@ -13,7 +13,7 @@ The written verdict and scores for one Cereal. Each Cereal gets exactly one Revi
 _Avoid_: Post, entry, article
 
 **Draft**:
-A Review that isn't finished yet, such as one missing a Reviewer's Moreability. Drafts aren't published.
+A Review that isn't finished yet, such as one still being written up or not yet placed in every Ranking. Drafts are ranked but aren't published.
 
 **Tasting Date**:
 The day the Cereal was eaten for its Review. It is the only date a Review has, and Reviews are ordered by it.
@@ -32,7 +32,7 @@ _Avoid_: Friends+Family, guest
 ## Scores
 
 **Moreability**:
-A score out of 10 for how much someone wants more of the Cereal. Jensen, Colleen and the Guest Reviewers (as a group) each give one.
+A score out of 10 for how much someone wants more of the Cereal. Jensen's and Colleen's each come from their own Ranking; the Guest Reviewers (as a group) also get one.
 
 **Guest Moreability**:
 The single Moreability the Guest Reviewers get as a group, aggregated by Jensen. It doesn't count toward Overall Moreability.
@@ -43,8 +43,22 @@ The average of Jensen's and Colleen's Moreability for a Review. It is the Review
 _Avoid_: Overall rating, score, total
 
 **Rating**:
-One of the fixed set of 0–10 measures every Review scores, such as Crunch Coefficient or Crazy Factor. Moreability is not a Rating.
+One of the fixed set of 0–10 measures every Review scores, such as Crunch Coefficient or Crazy Factor. A Cereal's score in a Rating comes from its place in that Rating's Ranking. Moreability is not a Rating.
 _Avoid_: Category, metric, slider
+
+## Ranking
+
+**Ranking**:
+The order of every Cereal from least to most within one Rating, or within one Reviewer's Moreability. Cereals judged the same share a place. Scores are spread evenly by place: the lowest place gets 0, the highest gets 10.
+_Avoid_: Stack rank, leaderboard, sort
+
+**Comparison**:
+A single question in a Ranking: is this Cereal more, the same, or less than that one? Each answer halves the places the Cereal could go.
+_Avoid_: Matchup, vote
+
+**Re-rank**:
+Taking a Cereal out of one or more Rankings and placing it again with fresh Comparisons, for when the table changes its mind.
+_Avoid_: Re-review (there are no re-reviews), re-score
 
 **Crunch Coefficient**:
 A Rating from 0 ("Mush") to 10 ("Super crunch").

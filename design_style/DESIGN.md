@@ -72,7 +72,9 @@ Each review needs:
 - Moreability out of 10 from Jensen and from Colleen, plus an optional single
   Guest Moreability for all guests together
 - Overall Moreability: the average of Jensen's and Colleen's, computed, never entered
-- six ratings, all 0–10 with one decimal, shown in this order in the Ratings Facts panel:
+- six ratings, all 0–10 with one decimal, shown in this order in the Ratings Facts panel.
+  Since the ranking tool, these scores (and Jensen's and Colleen's Moreability) come from
+  each cereal's place in a Ranking, not hand entry. See `docs/adr/0001-scores-come-from-rankings.md`.
 
   | Rating | Subtitle (0 ↔ 10) |
   |---|---|
@@ -99,6 +101,8 @@ Additions to the review page beyond `Review.dc.html`:
   Tags in caps: "INGREDIENTS: APPLE, STYROFOAM, CINNAMON."
 - The review box is **always red**, whatever the cereal's colour in the aisle.
 - Long single-word names shrink the title so it never runs into the box photo.
+- A second footnote under the panel: "* Scores are relative to every cereal in the aisle
+  and shift as it grows."
 
 Placeholders and what fills them:
 

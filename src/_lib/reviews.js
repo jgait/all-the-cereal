@@ -1,22 +1,38 @@
 import ratingScales from "../_data/ratingScales.js";
+import { getPlaces, placeOf, rankingList, REVIEWERS, scoresFromPlaces } from "./ranking-core.js";
 
-// Overall Moreability: the average of Jensen's and Colleen's Moreability,
-// rounded to one decimal. Guest Moreability never counts.
-// Returns null when either Reviewer hasn't scored yet.
-export function overallMoreability(moreability = {}) {
-  const { jensen, colleen } = moreability;
-  if (!isScore(jensen) || !isScore(colleen)) return null;
-  return Math.round(((jensen + colleen) / 2) * 10) / 10;
-}
+const RANKINGS = rankingList(ratingScales);
 
-// A score is 0–10 with at most one decimal place.
+// A hand-entered score (only Guest Moreability now) is 0–10 with at most one decimal place.
 export function isScore(value) {
   return typeof value === "number" && value >= 0 && value <= 10 && Math.abs(value * 10 - Math.round(value * 10)) < 1e-9;
 }
 
+// Overall Moreability: the average of Jensen's and Colleen's Moreability,
+// rounded to one decimal. Guest Moreability never counts.
+// Returns null when either Reviewer's Moreability is missing.
+export function overallMoreability(jensen, colleen) {
+  if (typeof jensen !== "number" || typeof colleen !== "number") return null;
+  return Math.round(((jensen + colleen) / 2) * 10) / 10;
+}
+
+// Every score for every Review in `reviews`, worked out from the Rankings
+// among just those Reviews: Map<slug, { ratings, jensen, colleen, overall }>.
+export function computeScores(reviews, rankings) {
+  const included = new Set(reviews.map((r) => r.fileSlug));
+  const byRanking = new Map(RANKINGS.map(({ id }) => [id, scoresFromPlaces(getPlaces(rankings, id), included)]));
+  const scores = new Map();
+  for (const slug of included) {
+    const ratings = Object.fromEntries(ratingScales.map(({ key }) => [key, byRanking.get(`ratings.${key}`).get(slug) ?? null]));
+    const [jensen, colleen] = REVIEWERS.map((who) => byRanking.get(`moreability.${who}`).get(slug) ?? null);
+    scores.set(slug, { ratings, jensen, colleen, overall: overallMoreability(jensen, colleen) });
+  }
+  return scores;
+}
+
 // Throws if a Review is missing anything it needs to be published.
 // Drafts may be incomplete, but anything they do fill in must be valid.
-export function validateReview(data, inputPath) {
+export function validateReview(data, slug, inputPath, rankings) {
   const problems = [];
   const required = !data.draft;
 
@@ -26,27 +42,15 @@ export function validateReview(data, inputPath) {
   if (required && !(data.tasted instanceof Date)) {
     problems.push(`"tasted" must be a date like 2026-11-10`);
   }
-
-  for (const { key } of ratingScales) {
-    const value = data.ratings?.[key];
-    if (value == null || value === "") {
-      if (required) problems.push(`missing rating "${key}"`);
-    } else if (!isScore(value)) {
-      problems.push(`rating "${key}" must be 0–10 with at most one decimal, got ${JSON.stringify(value)}`);
-    }
+  if (data.guestMoreability != null && data.guestMoreability !== "" && !isScore(data.guestMoreability)) {
+    problems.push(`"guestMoreability" must be 0–10 with at most one decimal, got ${JSON.stringify(data.guestMoreability)}`);
   }
-  const known = new Set(ratingScales.map((r) => r.key));
-  for (const key of Object.keys(data.ratings ?? {})) {
-    if (!known.has(key)) problems.push(`unknown rating "${key}"`);
+  if (data.ratings || data.moreability) {
+    problems.push(`scores now come from the Rankings: remove "ratings" and "moreability" and use \`pnpm rank\``);
   }
-
-  for (const who of ["jensen", "colleen", "guests"]) {
-    const value = data.moreability?.[who];
-    if (value == null || value === "") {
-      if (required && who !== "guests") problems.push(`missing moreability "${who}"`);
-    } else if (!isScore(value)) {
-      problems.push(`moreability "${who}" must be 0–10 with at most one decimal, got ${JSON.stringify(value)}`);
-    }
+  if (required) {
+    const missing = RANKINGS.filter(({ id }) => placeOf(getPlaces(rankings, id), slug) === -1).map((r) => r.name);
+    if (missing.length) problems.push(`not ranked yet in: ${missing.join(", ")} (use \`pnpm rank\`)`);
   }
 
   if (problems.length) {

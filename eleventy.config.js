@@ -1,7 +1,7 @@
 import fs from "node:fs";
 import path from "node:path";
 import Image from "@11ty/eleventy-img";
-import { byTastingDate, validateReview } from "./src/_lib/reviews.js";
+import { byTastingDate, computeScores, validateReview } from "./src/_lib/reviews.js";
 
 const PHOTO_NAMES = ["box.jpg", "box.jpeg", "box.png", "box.webp"];
 
@@ -29,8 +29,17 @@ export default function (eleventyConfig) {
 
   eleventyConfig.addCollection("reviews", (collectionApi) => {
     const reviews = collectionApi.getFilteredByTag("review").sort(byTastingDate);
-    for (const review of reviews) validateReview(review.data, review.inputPath);
+    for (const review of reviews) validateReview(review.data, review.fileSlug, review.inputPath, review.data.rankings);
     return reviews;
+  });
+
+  // {{ (review.fileSlug | scores(collections.reviews, rankings)).overall }}
+  // Scores come from the Rankings, counted among the Reviews being built, so
+  // the live site (no drafts) spaces scores across published Cereals only.
+  const scoreCache = new WeakMap();
+  eleventyConfig.addFilter("scores", (slug, reviews, rankings) => {
+    if (!scoreCache.has(reviews)) scoreCache.set(reviews, computeScores(reviews, rankings));
+    return scoreCache.get(reviews).get(slug) ?? { ratings: {}, jensen: null, colleen: null, overall: null };
   });
 
   eleventyConfig.addPassthroughCopy("src/css");
