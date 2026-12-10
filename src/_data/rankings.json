@@ -3,49 +3,65 @@
     "crunchCoefficient": [
       ["krave"],
       ["pops"],
+      ["chocolate-cheerios"],
       ["honey-smacks"],
       ["froot-loops"],
+      ["pumpkin-spice-cheerios"],
       ["apple-jacks"],
-      ["frosted-flakes-25-less-sugar"]
+      ["frosted-flakes-25-less-sugar"],
+      ["cinnamon-toast-crunch"]
     ],
     "sogginessCoefficient": [
+      ["pumpkin-spice-cheerios","chocolate-cheerios"],
       ["apple-jacks"],
       ["froot-loops"],
       ["honey-smacks"],
       ["frosted-flakes-25-less-sugar"],
       ["pops"],
+      ["cinnamon-toast-crunch"],
       ["krave"]
     ],
     "milkFlavorance": [
       ["krave"],
       ["froot-loops"],
+      ["chocolate-cheerios"],
       ["pops"],
       ["apple-jacks"],
       ["frosted-flakes-25-less-sugar"],
-      ["honey-smacks"]
+      ["honey-smacks"],
+      ["pumpkin-spice-cheerios"],
+      ["cinnamon-toast-crunch"]
     ],
     "mouthPokeyness": [
       ["pops"],
+      ["pumpkin-spice-cheerios","chocolate-cheerios"],
       ["honey-smacks"],
       ["froot-loops"],
       ["apple-jacks"],
+      ["cinnamon-toast-crunch"],
       ["krave"],
       ["frosted-flakes-25-less-sugar"]
     ],
     "savorySweet": [
+      ["chocolate-cheerios"],
       ["pops"],
       ["apple-jacks"],
+      ["pumpkin-spice-cheerios"],
       ["frosted-flakes-25-less-sugar"],
       ["krave"],
       ["froot-loops"],
+      ["cinnamon-toast-crunch"],
       ["honey-smacks"]
     ],
     "crazyFactor": [
       ["pops"],
       ["frosted-flakes-25-less-sugar"],
+      ["chocolate-cheerios"],
+      ["pumpkin-spice-cheerios"],
       ["froot-loops"],
       ["apple-jacks"],
       ["honey-smacks"],
+      ["cinnamon-toast-crunch"],
       ["krave"]
     ]
   },
@@ -54,15 +70,21 @@
       ["krave"],
       ["froot-loops"],
       ["honey-smacks"],
+      ["chocolate-cheerios"],
       ["frosted-flakes-25-less-sugar"],
       ["pops"],
-      ["apple-jacks"]
+      ["cinnamon-toast-crunch"],
+      ["apple-jacks"],
+      ["pumpkin-spice-cheerios"]
     ],
     "colleen": [
       ["froot-loops"],
       ["honey-smacks"],
       ["krave"],
       ["apple-jacks"],
+      ["chocolate-cheerios"],
+      ["pumpkin-spice-cheerios"],
+      ["cinnamon-toast-crunch"],
       ["pops"],
       ["frosted-flakes-25-less-sugar"]
     ]
